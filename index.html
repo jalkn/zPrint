@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101216">
+    <meta name="description" content="ZPRINT — Imagine. Visualize. Create.">
+    <title>ZPRINT — Imagine · Visualize · Create</title>
+
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #101216;
+            --foreground: #f1f0ec;
+            --accent: #55d6e8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            min-width: 320px;
+            min-height: 100%;
+            background: var(--background);
+        }
+
+        body {
+            min-height: 100svh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background:
+                radial-gradient(
+                    ellipse at 50% 48%,
+                    rgba(48, 67, 78, 0.16) 0%,
+                    transparent 58%
+                ),
+                var(--background);
+            color: var(--foreground);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        main {
+            width: 100%;
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .wordmark {
+            display: block;
+            width: min(82vw, 660px);
+            height: auto;
+            overflow: visible;
+        }
+
+        .accent {
+            width: 34px;
+            height: 1px;
+            margin: 27px 0 22px;
+            background: var(--accent);
+        }
+
+        .slogan {
+            margin: 0;
+            color: rgba(241, 240, 236, 0.68);
+            font-size: clamp(9px, 1.5vw, 11px);
+            font-weight: 400;
+            letter-spacing: 0.34em;
+            line-height: 1.8;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 480px) {
+            .slogan {
+                letter-spacing: 0.2em;
+            }
+
+            .accent {
+                margin-top: 22px;
+                margin-bottom: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main aria-label="ZPRINT">
+        <svg
+            class="wordmark"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 720 150"
+            role="img"
+            aria-labelledby="logo-title"
+        >
+            <title id="logo-title">ZPRINT</title>
+            <text
+                x="360"
+                y="112"
+                text-anchor="middle"
+                fill="#f1f0ec"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="112"
+                font-style="italic"
+                font-weight="400"
+                letter-spacing="2"
+            >ZPRINT</text>
+        </svg>
+
+        <div class="accent" aria-hidden="true"></div>
+
+        <p class="slogan">
+            IMAGINE · VISUALIZE · CREATE
+        </p>
+    </main>
+</body>
+</html>
