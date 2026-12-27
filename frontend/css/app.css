@@ -44,8 +44,7 @@ html, body {
   fill-rule: evenodd;
 }
 
-.header-logo #z-main,
-.header-logo #z-foot {
+.header-logo #zprint_1_ #z-main, .header-logo #zprint_1_ #z-foot {
   fill: var(--cyan-logo);
 }
 
@@ -284,3 +283,4 @@ html, body {
   color: var(--cyan);
   min-height: 1.1em;
 }
+
