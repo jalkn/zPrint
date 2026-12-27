@@ -1,0 +1,46 @@
+{
+  "currency": "COP",
+  "products": [
+    {
+      "id": "business_cards",
+      "name": "Business Cards",
+      "status": "active",
+      "pricing_model": "unit_tier",
+      "size_label": "90 × 50 mm",
+      "turnaround_days": "2–3 business days",
+      "tiers": [
+        { "qty": 100, "base_price": 45000 },
+        { "qty": 250, "base_price": 85000 },
+        { "qty": 500, "base_price": 135000 },
+        { "qty": 1000, "base_price": 210000 }
+      ],
+      "modifiers": {
+        "sides": {
+          "4x0": { "label": "Single-sided (4×0)", "price": 0 },
+          "4x4": { "label": "Double-sided (4×4)", "price": 25000 }
+        },
+        "finish": {
+          "matte": { "label": "Matte Lamination", "price": 0 },
+          "gloss": { "label": "Gloss Lamination", "price": 0 },
+          "soft_touch": { "label": "Soft-Touch Lamination", "price": 35000 }
+        },
+        "corners": {
+          "square": { "label": "Standard Square", "price": 0 },
+          "rounded": { "label": "Rounded Corners", "price": 15000 }
+        }
+      }
+    },
+    {
+      "id": "flyers",
+      "name": "Flyers",
+      "status": "planned",
+      "pricing_model": "unit_tier"
+    },
+    {
+      "id": "posters",
+      "name": "Posters",
+      "status": "planned",
+      "pricing_model": "area_sqm"
+    }
+  ]
+}
