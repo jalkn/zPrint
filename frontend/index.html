@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZPRINT STUDIO — AI Printing Portal</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="header-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1397.8 457" role="img" aria-label="ZPRINT logo">
+          <g id="zprint_1_">
+            <polygon id="z-main"   points="246.9,160.5 404.5,160.6 217.8,296.5 170.2,296.5 318.8,188.5 230.7,188.5"/>
+            <polygon id="z-foot"   points="342.7,268.5 326.5,296.5 239.4,296.5 278,268.5"/>
+            <polygon id="letter-p" points="374.5,296.5 421.5,216.5 519.8,216.5 535.9,188.5 437,188.5 453,160.5 583.5,161 535.9,244.5 437.9,242.5 406.5,296.5"/>
+            <polygon id="r-main"   points="555.3,296.5 602.3,216.5 700.6,216.5 716.8,188.5 617.9,188.5 633.8,160.5 764.3,161 716.8,244.5 618.8,242.5 587.3,296.5"/>
+            <polygon id="r-foot"   points="702.3,256.5 725.4,296.5 693,296.5 669.9,256.5"/>
+            <polygon id="letter-i" points="861.3,160.4 828.8,160.4 750.3,296.6 782.6,296.6"/>
+            <polygon id="n-main"   points="831.2,296.6 909.4,161.6 988,296.5 954.3,296.5 909.6,216.8 863.6,296.6"/>
+            <polygon id="n-wedge"  points="1032.8,160.5 1065.2,160.4 994.7,282.5 978.7,254.2"/>
+            <polygon id="t-top"    points="1096.2,160.5 1227.6,160.4 1211.4,188.5 1079.9,188.5"/>
+            <polygon id="t-stem"   points="1153.7,202.7 1121.4,202.7 1067.2,296.5 1099.5,296.4"/>
+          </g>
+        </svg>
+      </div>
+      <p class="tagline">DESIGN. VISUALIZE. PRODUCE.</p>
+    </header>
+
+    <section>
+      <p class="section-label">1. Select Product</p>
+      <div id="product-strip" class="product-strip"></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <p class="section-label">2. Configure Specs</p>
+        <div id="configurator"></div>
+      </div>
+
+      <aside class="panel summary-panel">
+        <p class="section-label">3. Live Quote</p>
+        <ul id="breakdown" class="breakdown"></ul>
+        <div class="total-row">
+          <span class="total-label">Total</span>
+          <span id="total-value" class="total-value">—</span>
+        </div>
+        <p id="turnaround" class="turnaround"></p>
+        <div class="cta-stack">
+          <button id="btn-whatsapp" type="button" class="btn-primary">Order via WhatsApp</button>
+          <button id="btn-copy" type="button" class="btn-secondary">Copy Order Summary</button>
+        </div>
+        <p id="status-msg" class="status-msg" aria-live="polite"></p>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

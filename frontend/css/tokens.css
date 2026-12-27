@@ -1,0 +1,14 @@
+:root {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-hover: #121212;
+  --border: #1f1f1f;
+  --border-active: #00D2FE;
+  --text: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, 0.62);
+  --cyan: #00D2FE;
+  --cyan-logo: #1BBAE2;
+  --radius: 10px;
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
