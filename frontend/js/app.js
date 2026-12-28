@@ -10,15 +10,8 @@ const state = {
     sides: "4x4",
     finish: "matte",
     corners: "square"
-  },
-  artworkStatus: "I have a print-ready PDF"
+  }
 };
-
-const ARTWORK_OPTIONS = [
-  "I have a print-ready PDF",
-  "I need design help",
-  "Use a template"
-];
 
 function renderProductStrip() {
   const strip = document.getElementById("product-strip");
@@ -95,26 +88,7 @@ function renderConfigurator(product) {
     container.appendChild(row);
   }
 
-  // Row 5: Artwork status
-  const artRow = document.createElement("div");
-  artRow.className = "spec-row";
-  artRow.setAttribute("aria-label", "Artwork Status");
-  const artGrid = document.createElement("div");
-  artGrid.className = "option-grid";
 
-  for (const label of ARTWORK_OPTIONS) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "option-btn" + (state.artworkStatus === label ? " selected" : "");
-    btn.textContent = label;
-    btn.addEventListener("click", () => {
-      state.artworkStatus = label;
-      updateUI();
-    });
-    artGrid.appendChild(btn);
-  }
-  artRow.appendChild(artGrid);
-  container.appendChild(artRow);
 }
 
 function renderSummary(product, quote) {
@@ -156,7 +130,6 @@ async function init() {
         product,
         selection: state.selection,
         quote,
-        artworkStatus: state.artworkStatus,
         currency: state.catalog.currency
       });
       window.open(buildWhatsAppUrl(text), "_blank", "noopener,noreferrer");
@@ -169,7 +142,6 @@ async function init() {
         product,
         selection: state.selection,
         quote,
-        artworkStatus: state.artworkStatus,
         currency: state.catalog.currency
       });
       await navigator.clipboard.writeText(text);
@@ -203,6 +175,7 @@ document.getElementById("btn-theme")?.addEventListener("click", () => {
   root.setAttribute("data-theme", next);
   localStorage.setItem("zprint-theme", next);
 });
+
 
 
 
