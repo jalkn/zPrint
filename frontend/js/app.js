@@ -176,3 +176,24 @@ async function init() {
 }
 
 init();
+
+// Header controls: Settings drawer & Light/Dark theme toggle
+const drawer = document.getElementById("settings-drawer");
+const backdrop = document.getElementById("drawer-backdrop");
+const toggleDrawer = (open) => {
+  drawer?.classList.toggle("open", open);
+  backdrop?.classList.toggle("open", open);
+};
+document.getElementById("btn-settings")?.addEventListener("click", () => toggleDrawer(true));
+document.getElementById("btn-drawer-close")?.addEventListener("click", () => toggleDrawer(false));
+backdrop?.addEventListener("click", () => toggleDrawer(false));
+
+const root = document.documentElement;
+const savedTheme = localStorage.getItem("zprint-theme") || "dark";
+root.setAttribute("data-theme", savedTheme);
+
+document.getElementById("btn-theme")?.addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  localStorage.setItem("zprint-theme", next);
+});

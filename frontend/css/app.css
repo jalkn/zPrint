@@ -10,27 +10,51 @@ html, body {
   font-family: var(--font-sans);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.2s var(--ease-snap), color 0.2s var(--ease-snap);
 }
 
 .container {
   width: min(1080px, 92vw);
   margin: 0 auto;
-  padding: 2rem 0 4rem;
+  padding: 1rem 0 4rem;
 }
 
-/* Header */
+/* Minimal Header: Settings | Logo | Theme Toggle */
 .header {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
   align-items: center;
-  gap: 0.75rem;
-  padding-bottom: 2.25rem;
+  padding: 0.75rem 0 1.25rem;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 2.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-snap), color 0.2s var(--ease-snap);
+}
+
+.icon-btn:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
 }
 
 .header-logo {
-  width: min(320px, 75vw);
+  justify-self: center;
+  width: min(190px, 50vw);
 }
 
 .header-logo svg {
@@ -44,13 +68,59 @@ html, body {
   fill-rule: evenodd;
 }
 
-.header-logo #zprint_1_ #z-main, .header-logo #zprint_1_ #z-foot {
+.header-logo #zprint_1_ #z-main,
+.header-logo #zprint_1_ #z-foot {
   fill: var(--cyan-logo);
 }
 
-.tagline {
-  font-size: 0.72rem;
-  letter-spacing: 0.38em;
+/* Settings Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-snap);
+  z-index: 40;
+}
+
+.drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(290px, 82vw);
+  height: 100dvh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 1.25rem;
+  transform: translateX(-100%);
+  transition: transform 0.25s var(--ease-snap);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-title {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -283,4 +353,3 @@ html, body {
   color: var(--cyan);
   min-height: 1.1em;
 }
-
