@@ -48,10 +48,10 @@ function renderConfigurator(product) {
   const container = document.getElementById("configurator");
   container.innerHTML = "";
 
-  // Quantity tiers
-  const qtyGroup = document.createElement("div");
-  qtyGroup.className = "field-group";
-  qtyGroup.innerHTML = `<div class="field-title">Quantity <span class="meta">${product.size_label || ""}</span></div>`;
+  // Row 1: Quantity tiers
+  const qtyRow = document.createElement("div");
+  qtyRow.className = "spec-row";
+  qtyRow.setAttribute("aria-label", "Quantity");
   const qtyGrid = document.createElement("div");
   qtyGrid.className = "option-grid";
 
@@ -66,15 +66,14 @@ function renderConfigurator(product) {
     });
     qtyGrid.appendChild(btn);
   }
-  qtyGroup.appendChild(qtyGrid);
-  container.appendChild(qtyGroup);
+  qtyRow.appendChild(qtyGrid);
+  container.appendChild(qtyRow);
 
-  // Modifiers
+  // Rows 2-4: Modifiers (Sides, Finish, Corners)
   for (const [groupKey, options] of Object.entries(product.modifiers || {})) {
-    const group = document.createElement("div");
-    group.className = "field-group";
-    const title = groupKey.charAt(0).toUpperCase() + groupKey.slice(1);
-    group.innerHTML = `<div class="field-title">${title}</div>`;
+    const row = document.createElement("div");
+    row.className = "spec-row";
+    row.setAttribute("aria-label", groupKey);
 
     const grid = document.createElement("div");
     grid.className = "option-grid";
@@ -92,14 +91,14 @@ function renderConfigurator(product) {
       grid.appendChild(btn);
     }
 
-    group.appendChild(grid);
-    container.appendChild(group);
+    row.appendChild(grid);
+    container.appendChild(row);
   }
 
-  // Artwork status
-  const artGroup = document.createElement("div");
-  artGroup.className = "field-group";
-  artGroup.innerHTML = `<div class="field-title">Artwork Status</div>`;
+  // Row 5: Artwork status
+  const artRow = document.createElement("div");
+  artRow.className = "spec-row";
+  artRow.setAttribute("aria-label", "Artwork Status");
   const artGrid = document.createElement("div");
   artGrid.className = "option-grid";
 
@@ -114,8 +113,8 @@ function renderConfigurator(product) {
     });
     artGrid.appendChild(btn);
   }
-  artGroup.appendChild(artGrid);
-  container.appendChild(artGroup);
+  artRow.appendChild(artGrid);
+  container.appendChild(artRow);
 }
 
 function renderSummary(product, quote) {
@@ -204,6 +203,7 @@ document.getElementById("btn-theme")?.addEventListener("click", () => {
   root.setAttribute("data-theme", next);
   localStorage.setItem("zprint-theme", next);
 });
+
 
 
 
