@@ -24,7 +24,11 @@ function renderProductStrip() {
   const strip = document.getElementById("product-strip");
   strip.innerHTML = "";
 
-  for (const p of state.catalog.products) {
+  // Repeat products so the track fills wide screens and loops seamlessly at -50%
+  const base = state.catalog.products;
+  const loopItems = [...base, ...base, ...base, ...base];
+
+  for (const p of loopItems) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "product-tab" + (p.id === state.activeProductId ? " active" : "");
@@ -33,6 +37,13 @@ function renderProductStrip() {
       <span class="name">${p.name}</span>
       <span class="badge">${p.status === "active" ? p.size_label || "Available" : "Coming Soon"}</span>
     `;
+    if (p.status === "active") {
+      btn.addEventListener("click", () => {
+        state.activeProductId = p.id;
+        renderProductStrip();
+        updateUI();
+      });
+    }
     strip.appendChild(btn);
   }
 }
@@ -197,3 +208,4 @@ document.getElementById("btn-theme")?.addEventListener("click", () => {
   root.setAttribute("data-theme", next);
   localStorage.setItem("zprint-theme", next);
 });
+

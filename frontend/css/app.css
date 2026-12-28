@@ -185,8 +185,8 @@ button, input, select, textarea {
   color: var(--jako-muted);
 }
 
-/* Section Labels */
-.section-label {
+/* Drawer Label */
+.drawer-label {
   font-size: 8px;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -194,52 +194,77 @@ button, input, select, textarea {
   margin-bottom: 0.75rem;
 }
 
-/* Product Strip */
-.product-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.product-tab {
+/* Horizontal Infinite Product Scroll */
+.product-marquee {
+  position: relative;
+  z-index: 15;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--jako-border);
   background: var(--jako-glass);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid var(--jako-border);
-  padding: 0.9rem 1rem;
-  text-align: left;
-  color: var(--jako-text);
+}
+
+.product-track {
+  display: flex;
+  width: max-content;
+  animation: productScroll 28s linear infinite;
+}
+
+.product-marquee:hover .product-track,
+.product-marquee:focus-within .product-track {
+  animation-play-state: paused;
+}
+
+@keyframes productScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.product-tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--jako-border);
+  padding: 0.85rem 1.75rem;
+  color: var(--jako-muted);
   cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease;
+  white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .product-tab.active {
-  border-color: var(--jako-border-active);
+  color: var(--jako-text);
   background: var(--jako-surface);
 }
 
 .product-tab:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .product-tab .name {
-  display: block;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
 .product-tab .badge {
-  display: inline-block;
-  margin-top: 0.35rem;
   font-family: var(--font-ui);
   font-size: 9px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--jako-muted);
+}
+
+.product-tab.active .badge {
+  color: var(--jako-text);
+  text-shadow: var(--jako-led);
 }
 
 /* Main Workspace */
@@ -464,3 +489,4 @@ button, input, select, textarea {
 .footer-container:hover .footer-brand-text {
   opacity: 0.9;
 }
+

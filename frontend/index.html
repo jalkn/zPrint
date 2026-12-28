@@ -22,7 +22,7 @@
       </button>
     </div>
     <div>
-      <p class="section-label">Language</p>
+      <p class="drawer-label">Language</p>
       <div class="option-grid">
         <button type="button" class="option-btn selected">English</button>
         <button type="button" class="option-btn">Español</button>
@@ -62,20 +62,17 @@
     </button>
   </header>
 
-  <main class="container">
-    <section>
-      <p class="section-label">1. Select Product</p>
-      <div id="product-strip" class="product-strip"></div>
-    </section>
+  <section class="product-marquee" aria-label="Products">
+    <div id="product-strip" class="product-track"></div>
+  </section>
 
+  <main class="container">
     <section class="workspace">
       <div class="panel">
-        <p class="section-label">2. Configure Specs</p>
         <div id="configurator"></div>
       </div>
 
       <aside class="panel summary-panel">
-        <p class="section-label">3. Live Quote</p>
         <ul id="breakdown" class="breakdown"></ul>
         <div class="total-row">
           <span class="total-label">Total</span>
