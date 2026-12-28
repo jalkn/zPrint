@@ -30,6 +30,7 @@
     </div>
   </aside>
 
+  <!-- BLOCK 1: HEADER -->
   <header class="header">
     <button id="btn-settings" type="button" class="icon-btn" aria-label="Open settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -62,32 +63,34 @@
     </button>
   </header>
 
-  <section class="product-marquee" aria-label="Products">
+  <!-- BLOCK 4 (MAIN STAGE): QUOTE -->
+  <main class="quote-stage" aria-label="Quote">
+    <aside class="panel summary-panel">
+      <ul id="breakdown" class="breakdown"></ul>
+      <div class="total-row">
+        <span class="total-label">Total</span>
+        <span id="total-value" class="total-value">—</span>
+      </div>
+      <p id="turnaround" class="turnaround"></p>
+      <div class="cta-stack">
+        <button id="btn-whatsapp" type="button" class="btn-primary">Order via WhatsApp</button>
+        <button id="btn-copy" type="button" class="btn-secondary">Copy Order Summary</button>
+      </div>
+      <p id="status-msg" class="status-msg" aria-live="polite"></p>
+    </aside>
+  </main>
+
+  <!-- BLOCK 2: SELECT PRODUCT (docked above spec & footer) -->
+  <section class="product-dock" aria-label="Select Product">
     <div id="product-strip" class="product-track"></div>
   </section>
 
-  <main class="container">
-    <section class="workspace">
-      <div class="panel">
-        <div id="configurator"></div>
-      </div>
+  <!-- BLOCK 3: SPEC (docked directly above footer) -->
+  <section class="spec-dock" aria-label="Specifications">
+    <div id="configurator"></div>
+  </section>
 
-      <aside class="panel summary-panel">
-        <ul id="breakdown" class="breakdown"></ul>
-        <div class="total-row">
-          <span class="total-label">Total</span>
-          <span id="total-value" class="total-value">—</span>
-        </div>
-        <p id="turnaround" class="turnaround"></p>
-        <div class="cta-stack">
-          <button id="btn-whatsapp" type="button" class="btn-primary">Order via WhatsApp</button>
-          <button id="btn-copy" type="button" class="btn-secondary">Copy Order Summary</button>
-        </div>
-        <p id="status-msg" class="status-msg" aria-live="polite"></p>
-      </aside>
-    </section>
-  </main>
-
+  <!-- BLOCK 5: FOOTER (always visible) -->
   <footer class="footer-container">
     <span class="footer-brand-text">JAKO.DEV 2008-2026</span>
   </footer>

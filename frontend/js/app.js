@@ -178,7 +178,7 @@ async function init() {
       setTimeout(() => { statusMsg.textContent = ""; }, 2600);
     });
   } catch (err) {
-    document.getElementById("configurator").innerHTML = `<p style="color:#00D2FE;">${err.message}</p>`;
+    document.getElementById("configurator").innerHTML = `<p style="color:var(--jako-text);">${err.message}</p>`;
   }
 }
 
@@ -204,5 +204,6 @@ document.getElementById("btn-theme")?.addEventListener("click", () => {
   root.setAttribute("data-theme", next);
   localStorage.setItem("zprint-theme", next);
 });
+
 
 
