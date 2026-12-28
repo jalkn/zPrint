@@ -1,23 +1,34 @@
-:root {
-  --bg: #000000;
-  --surface: #0a0a0a;
-  --surface-hover: #121212;
-  --border: #1f1f1f;
-  --border-active: #00D2FE;
-  --text: #FFFFFF;
-  --text-muted: rgba(255, 255, 255, 0.62);
-  --cyan: #00D2FE;
-  --cyan-logo: #1BBAE2;
-  --radius: 10px;
-  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+:root,
+:root[data-theme="dark"] {
+  --jako-bg: rgba(5, 5, 8, 0.92);
+  --jako-text: #ffffff;
+  --jako-muted: rgba(255, 255, 255, 0.56);
+  --jako-border: rgba(255, 255, 255, 0.094);
+  --jako-border-active: rgba(255, 255, 255, 0.85);
+  --jako-glass: rgba(0, 0, 0, 0.5);
+  --jako-surface: rgba(255, 255, 255, 0.025);
+  --jako-led: rgba(255, 255, 255, 0.65);
+  --gradient-start: rgba(255, 255, 255, 0.03);
+  --gradient-mid: rgba(5, 5, 8, 0.85);
+  --gradient-end: #000000;
+  --icon-hover: #b6b8b9;
+  --ease-snap: cubic-bezier(0.25, 1, 0.5, 1);
+  --font-display: 'Orbitron', monospace, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-[data-theme="light"] {
-  --bg: #F5F6F8;
-  --surface: #FFFFFF;
-  --surface-hover: #F0F2F5;
-  --border: #E2E5E9;
-  --text: #0A0A0A;
-  --text-muted: rgba(10, 10, 10, 0.6);
+:root[data-theme="light"],
+:root[data-theme="white"] {
+  --jako-bg: #f8f9fa;
+  --jako-text: #000000;
+  --jako-muted: rgba(0, 0, 0, 0.56);
+  --jako-border: rgba(0, 0, 0, 0.12);
+  --jako-border-active: rgba(0, 0, 0, 0.85);
+  --jako-glass: rgba(255, 255, 255, 0.4);
+  --jako-surface: rgba(0, 0, 0, 0.025);
+  --jako-led: rgba(0, 0, 0, 0.18);
+  --gradient-start: rgba(0, 0, 0, 0.02);
+  --gradient-mid: rgba(248, 249, 250, 0.85);
+  --gradient-end: #ffffff;
+  --icon-hover: #555555;
 }
