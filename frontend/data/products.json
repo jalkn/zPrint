@@ -6,7 +6,7 @@
       "name": "Business Cards",
       "status": "active",
       "pricing_model": "unit_tier",
-      "size_label": "90 × 50 mm",
+      "size_label": "9 × 5 cm",
       "turnaround_days": "2–3 business days",
       "tiers": [
         { "qty": 100, "base_price": 45000 },
@@ -44,3 +44,4 @@
     }
   ]
 }
+

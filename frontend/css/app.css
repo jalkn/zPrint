@@ -194,32 +194,29 @@ button, input, select, textarea {
   margin-bottom: 0.75rem;
 }
 
-/* Horizontal Infinite Product Scroll */
+/* Horizontal Scroll Product Strip (manual, no auto-animation) */
 .product-marquee {
   position: relative;
   z-index: 15;
   width: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   border-bottom: 1px solid var(--jako-border);
   background: var(--jako-glass);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
 
+.product-marquee::-webkit-scrollbar {
+  display: none;
+}
+
 .product-track {
   display: flex;
+  flex-wrap: nowrap;
   width: max-content;
-  animation: productScroll 28s linear infinite;
-}
-
-.product-marquee:hover .product-track,
-.product-marquee:focus-within .product-track {
-  animation-play-state: paused;
-}
-
-@keyframes productScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
 }
 
 .product-tab {
@@ -319,8 +316,22 @@ button, input, select, textarea {
 
 .option-grid {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.45rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.option-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.option-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .option-btn {
@@ -489,4 +500,5 @@ button, input, select, textarea {
 .footer-container:hover .footer-brand-text {
   opacity: 0.9;
 }
+
 

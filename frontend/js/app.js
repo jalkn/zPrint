@@ -24,11 +24,7 @@ function renderProductStrip() {
   const strip = document.getElementById("product-strip");
   strip.innerHTML = "";
 
-  // Repeat products so the track fills wide screens and loops seamlessly at -50%
-  const base = state.catalog.products;
-  const loopItems = [...base, ...base, ...base, ...base];
-
-  for (const p of loopItems) {
+  for (const p of state.catalog.products) {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "product-tab" + (p.id === state.activeProductId ? " active" : "");
@@ -208,4 +204,5 @@ document.getElementById("btn-theme")?.addEventListener("click", () => {
   root.setAttribute("data-theme", next);
   localStorage.setItem("zprint-theme", next);
 });
+
 
