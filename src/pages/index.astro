@@ -58,6 +58,20 @@ const initial = PROJECTS[0];
         alt={initial.title}
       />
     </main>
+    <section class="ai-dock" aria-label="ZPRINT AI Assistant">
+      <div id="ai-thread" class="ai-thread" hidden></div>
+      <form id="ai-form" class="ai-bar" autocomplete="off">
+        <span class="ai-badge" aria-hidden="true">AI</span>
+        <input
+          id="ai-input"
+          type="text"
+          placeholder="Ask ZPRINT... (e.g. flyers, rotate, visualize, light mode)"
+          aria-label="Prompt ZPRINT AI"
+        />
+        <button type="submit" id="ai-send" class="ai-send" aria-label="Send prompt">↑</button>
+      </form>
+    </section>
+
 
     <footer class="site-footer footer-bar" aria-label="Footer">
       <a class="gh-link" href="https://github.com/jalkn/jakoTech" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
@@ -184,7 +198,91 @@ const initial = PROJECTS[0];
 
     applyTheme(localStorage.getItem('jako-theme') || 'dark');
     render();
+
+    /* Phase 1 ZPRINT AI Agent: zero-backend UI command router */
+    const aiForm = document.getElementById('ai-form');
+    const aiInput = document.getElementById('ai-input');
+    const aiThread = document.getElementById('ai-thread');
+
+    function appendAiMessage(role, text) {
+      if (!aiThread) return;
+      aiThread.hidden = false;
+      const msg = document.createElement('div');
+      msg.className = `ai-msg ai-msg--${role}`;
+      msg.textContent = text;
+      aiThread.appendChild(msg);
+      aiThread.scrollTop = aiThread.scrollHeight;
+    }
+
+    function runAiCommand(raw) {
+      const q = raw.toLowerCase().trim();
+      if (!q) return;
+
+      appendAiMessage('user', raw);
+
+      if (q.includes('flyer')) {
+        const idx = PROJECTS.findIndex((p) => p.slug === 'flyers');
+        if (idx >= 0) { currentIndex = idx; render(); }
+        return appendAiMessage('assistant', 'Switched to FLYERS (14 × 21 cm).');
+      }
+      if (q.includes('card') || q.includes('business')) {
+        const idx = PROJECTS.findIndex((p) => p.slug === 'business-cards');
+        if (idx >= 0) { currentIndex = idx; render(); }
+        return appendAiMessage('assistant', 'Switched to BUSINESS CARDS (9 × 5 cm).');
+      }
+      if (q.includes('next')) {
+        currentIndex = (currentIndex + 1) % PROJECTS.length;
+        render();
+        return appendAiMessage('assistant', `Switched to ${PROJECTS[currentIndex].title}.`);
+      }
+      if (q.includes('rotate') || q.includes('vertical') || q.includes('horizontal') || q.includes('orient')) {
+        currentOrient = currentOrient === 'horizontal' ? 'vertical' : 'horizontal';
+        render();
+        return appendAiMessage('assistant', `Orientation set to ${currentOrient.toUpperCase()}.`);
+      }
+      if (q.includes('design')) {
+        currentFlow = 'design'; render();
+        return appendAiMessage('assistant', 'Mode set to DESIGN.');
+      }
+      if (q.includes('visual')) {
+        currentFlow = 'visualize'; render();
+        return appendAiMessage('assistant', 'Mode set to VISUALIZE.');
+      }
+      if (q.includes('produce')) {
+        currentFlow = 'produce'; render();
+        return appendAiMessage('assistant', 'Mode set to PRODUCE.');
+      }
+      if (q.includes('light')) {
+        applyTheme('light');
+        return appendAiMessage('assistant', 'Switched to light theme.');
+      }
+      if (q.includes('dark')) {
+        applyTheme('dark');
+        return appendAiMessage('assistant', 'Switched to dark theme.');
+      }
+      if (q.includes('play') || q.includes('stop') || q.includes('motion') || q.includes('pause')) {
+        currentMode = currentMode === 'animation' ? 'diagram' : 'animation';
+        render();
+        return appendAiMessage('assistant', `Preview set to ${currentMode === 'animation' ? 'MOTION' : 'DIAGRAM'}.`);
+      }
+
+      return appendAiMessage(
+        'assistant',
+        'Try: "flyers", "business cards", "rotate", "design", "visualize", "produce", "light mode", or "dark mode".'
+      );
+    }
+
+    if (aiForm && aiInput) {
+      aiForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = aiInput.value;
+        aiInput.value = '';
+        runAiCommand(value);
+      });
+    }
+
   </script>
 </Layout>
+
 
 
