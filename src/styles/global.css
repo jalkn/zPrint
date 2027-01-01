@@ -574,3 +574,40 @@ header svg.logo,
   background: #00f0ff;
   color: #000;
 }
+
+/* Subbar stacked right-aligned: mode buttons on top, title + arrow below */
+.meta-bar,
+.stage-meta,
+.subbar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+}
+
+/* Force mode buttons row first (top right) */
+.meta-bar > .control-group,
+.meta-bar > .meta-right,
+.stage-meta > .control-group,
+.stage-meta > .meta-right,
+.subbar > .control-group,
+.subbar > .meta-right {
+  order: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+}
+
+/* Force title + specs + next-product arrow below buttons, right-aligned */
+.meta-bar > .meta-left,
+.stage-meta > .meta-left,
+.subbar > .meta-left {
+  order: 2 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  margin-left: auto !important;
+  text-align: right !important;
+}
