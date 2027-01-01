@@ -1,0 +1,1539 @@
+
+----- FILE: astro.config.mjs -----
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  site: 'https://live.jako.world',
+  output: 'static',
+});
+
+
+----- FILE: package.json -----
+{
+  "name": "flaky-force",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.4"
+  }
+}
+
+----- FILE: tsconfig.json -----
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"]
+}
+
+
+----- FILE: src/data/projects.ts -----
+export interface JakoProject {
+  slug: string;
+  label: string;
+  title: string;
+  specs: string;
+  concept: string;
+  diagram: string;
+  animation: string;
+  audioFreqs: number[];
+  icon: 'helio' | 'pipeline' | 'puls';
+}
+
+export const PROJECTS: JakoProject[] = [
+  {
+    slug: 'helio-convergence',
+    label: 'SUNWATCH',
+    title: 'SUNWATCH',
+    specs: 'AZIMUTH / ELEVATION · SOLAR GEOMETRY · REAL-TIME',
+    concept: 'Maps live solar azimuth and elevation into a breathing two-triangle horizon.',
+    diagram: '/projects/helio-convergence/diagram.svg',
+    animation: '/projects/helio-convergence/animation.svg',
+    audioFreqs: [196, 293.66, 392],
+    icon: 'helio',
+  },
+  {
+    slug: 'pipeline-to-motion',
+    label: 'PIPELINE',
+    title: 'PIPELINE',
+    specs: 'B-SPLINE GRAPH · SVG/SMIL · DATA FLOW',
+    concept: 'Transforms a graph into a live data flow along cubic B-splines.',
+    diagram: '/projects/pipeline-to-motion/diagram.svg',
+    animation: '/projects/pipeline-to-motion/animation.svg',
+    audioFreqs: [220, 329.63, 440],
+    icon: 'pipeline',
+  },
+  {
+    slug: 'puls-sequencer',
+    label: 'P.U.L.S.',
+    title: 'P.U.L.S.',
+    specs: 'RADIAL SEQUENCER · SVG/SMIL · WAVE MAPPING',
+    concept: 'Experimental wave-drop radial mapping.',
+    diagram: '/projects/puls-sequencer/diagram.svg',
+    animation: '/projects/puls-sequencer/animation.svg',
+    audioFreqs: [174.61, 261.63, 349.23],
+    icon: 'puls',
+  },
+];
+
+
+----- FILE: src/data/products.json -----
+{
+  "currency": "COP",
+  "products": [
+    {
+      "id": "business_cards",
+      "name": "Business Cards",
+      "status": "active",
+      "pricing_model": "unit_tier",
+      "size_label": "9 × 5 cm",
+      "turnaround_days": "2–3 business days",
+      "tiers": [
+        { "qty": 100, "base_price": 45000 },
+        { "qty": 250, "base_price": 85000 },
+        { "qty": 500, "base_price": 135000 },
+        { "qty": 1000, "base_price": 210000 }
+      ],
+      "modifiers": {
+        "sides": {
+          "4x0": { "label": "Single-sided (4×0)", "price": 0 },
+          "4x4": { "label": "Double-sided (4×4)", "price": 25000 }
+        },
+        "finish": {
+          "matte": { "label": "Matte Lamination", "price": 0 },
+          "gloss": { "label": "Gloss Lamination", "price": 0 },
+          "soft_touch": { "label": "Soft-Touch Lamination", "price": 35000 }
+        },
+        "corners": {
+          "square": { "label": "Standard Square", "price": 0 },
+          "rounded": { "label": "Rounded Corners", "price": 15000 }
+        }
+      }
+    },
+    {
+      "id": "flyers",
+      "name": "Flyers",
+      "status": "planned",
+      "pricing_model": "unit_tier"
+    },
+    {
+      "id": "posters",
+      "name": "Posters",
+      "status": "planned",
+      "pricing_model": "area_sqm"
+    }
+  ]
+}
+
+
+
+
+
+----- FILE: src/pages/index.astro -----
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Dock from '../components/Dock.astro';
+import { PROJECTS } from '../data/projects';
+
+const initial = PROJECTS[0];
+---
+<Layout title="JAKO // live.jako.world">
+  <div class="app-shell">
+    <Header />
+
+    <div class="subbar" aria-label="Project header and controls">
+      <div class="meta-left">
+        <span id="meta-top-title">{initial.title}</span>
+        <span id="meta-bottom-specs">{initial.specs}</span>
+      </div>
+
+      <div class="control-group">
+        <button type="button" id="audio-toggle" class="icon-btn" aria-label="Toggle audio" title="Audio: Off">
+          <svg id="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button type="button" id="mode-toggle" class="icon-btn" aria-label="Switch to diagram" title="Switch to Diagram">
+          <svg id="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="10" rx="5" />
+            <circle cx="8" cy="12" r="2.5" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Switch to Light Mode">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <main class="stage">
+      <img
+        id="stage-img"
+        class="stage-asset"
+        src={initial.animation}
+        alt={initial.title}
+      />
+    </main>
+
+    <section class="deck" aria-label="Concept and project selector">
+      <div id="meta-concept">{initial.concept}</div>
+      <Dock projects={PROJECTS} />
+    </section>
+
+    <footer class="site-footer">MADE BY JAKO</footer>
+  </div>
+
+  <script define:vars={{ PROJECTS }}>
+    let currentIndex = 0;
+    let currentMode = 'animation';
+    let audioCtx = null;
+    let activeOscs = [];
+    let isPlaying = false;
+
+    const stageImg = document.getElementById('stage-img');
+    const titleEl = document.getElementById('meta-top-title');
+    const specsEl = document.getElementById('meta-bottom-specs');
+    const conceptEl = document.getElementById('meta-concept');
+    const audioBtn = document.getElementById('audio-toggle');
+    const audioIcon = document.getElementById('audio-icon');
+    const modeToggleBtn = document.getElementById('mode-toggle');
+    const modeIcon = document.getElementById('mode-icon');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const dockBtns = Array.from(document.querySelectorAll('.dock-btn'));
+
+    const SPEAKER_OFF = `
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    `;
+    const SPEAKER_ON = `
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    `;
+    // Toggle switch icons for Motion (left) / Diagram (right)
+    const SWITCH_MOTION = `
+      <rect x="2" y="7" width="20" height="10" rx="5" />
+      <circle cx="8" cy="12" r="2.5" fill="currentColor" stroke="none" />
+    `;
+    const SWITCH_DIAGRAM = `
+      <rect x="2" y="7" width="20" height="10" rx="5" />
+      <circle cx="16" cy="12" r="2.5" fill="currentColor" stroke="none" />
+    `;
+    // Sun (shown in dark mode) / Moon (shown in light mode)
+    const ICON_SUN = `
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    `;
+    const ICON_MOON = `
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    `;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('jako-theme', theme);
+      if (theme === 'light') {
+        themeIcon.innerHTML = ICON_MOON;
+        themeToggleBtn.title = 'Switch to Dark Mode';
+        themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
+      } else {
+        themeIcon.innerHTML = ICON_SUN;
+        themeToggleBtn.title = 'Switch to Light Mode';
+        themeToggleBtn.setAttribute('aria-label', 'Switch to light mode');
+      }
+    }
+
+    function stopAudio() {
+      activeOscs.forEach((osc) => {
+        try { osc.stop(); osc.disconnect(); } catch {}
+      });
+      activeOscs = [];
+      isPlaying = false;
+      audioBtn.classList.remove('active');
+      audioBtn.title = 'Audio: Off';
+      audioIcon.innerHTML = SPEAKER_OFF;
+    }
+
+    function startAudio(freqs) {
+      stopAudio();
+      if (currentMode === 'diagram') return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const master = audioCtx.createGain();
+      master.gain.value = 0.035;
+      master.connect(audioCtx.destination);
+
+      activeOscs = freqs.map((freq) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        osc.connect(master);
+        osc.start();
+        return osc;
+      });
+
+      isPlaying = true;
+      audioBtn.classList.add('active');
+      audioBtn.title = 'Audio: On';
+      audioIcon.innerHTML = SPEAKER_ON;
+    }
+
+    function render() {
+      const p = PROJECTS[currentIndex];
+      stageImg.src = currentMode === 'animation' ? p.animation : p.diagram;
+      stageImg.alt = p.title;
+      titleEl.textContent = p.title;
+      specsEl.textContent = p.specs;
+      conceptEl.textContent = p.concept;
+
+      if (currentMode === 'animation') {
+        modeIcon.innerHTML = SWITCH_MOTION;
+        modeToggleBtn.classList.remove('active');
+        modeToggleBtn.title = 'Mode: Motion (click for Diagram)';
+        modeToggleBtn.setAttribute('aria-label', 'Switch to diagram');
+        audioBtn.disabled = false;
+      } else {
+        modeIcon.innerHTML = SWITCH_DIAGRAM;
+        modeToggleBtn.classList.add('active');
+        modeToggleBtn.title = 'Mode: Diagram (click for Motion)';
+        modeToggleBtn.setAttribute('aria-label', 'Switch to motion');
+        stopAudio();
+        audioBtn.disabled = true;
+      }
+
+      dockBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentIndex));
+    }
+
+    dockBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopAudio();
+        currentIndex = Number(btn.dataset.projectTarget);
+        render();
+      });
+    });
+
+    modeToggleBtn.addEventListener('click', () => {
+      currentMode = currentMode === 'animation' ? 'diagram' : 'animation';
+      render();
+    });
+
+    audioBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        stopAudio();
+      } else {
+        startAudio(PROJECTS[currentIndex].audioFreqs);
+      }
+    });
+
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    applyTheme(localStorage.getItem('jako-theme') || 'dark');
+    render();
+  </script>
+</Layout>
+
+
+----- FILE: src/layouts/Layout.astro -----
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'JAKO // Generative Motion Lab' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+
+----- FILE: src/components/Header.astro -----
+---
+---
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JAKO">
+    <svg class="jako-logo-svg" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="10,11 66,11 82,33 26,33" />
+          <polygon points="32,42 60,42 70,55 42,55" />
+          <polygon points="13,64 76,64 93,86 30,86" />
+        </svg>
+  </a>
+  <a class="gh-link" href="https://github.com/jalkn/jakoTech" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+  </a>
+</header>
+
+
+----- FILE: src/components/Dock.astro -----
+---
+import type { JakoProject } from '../data/projects';
+
+interface Props {
+  projects: JakoProject[];
+}
+
+const { projects } = Astro.props;
+---
+<nav class="project-dock" aria-label="Projects">
+  {projects.map((p, i) => (
+    <button
+      type="button"
+      class:list={['dock-btn', i === 0 && 'active']}
+      data-project-target={i}
+      aria-label={p.label}
+      title={p.label}
+    >
+      {p.icon === 'helio' && (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 16c3-7 15-7 18 0" stroke-dasharray="2 2.5" />
+          <circle cx="12" cy="9" r="3" fill="currentColor" stroke="none" />
+          <line x1="2" y1="18" x2="22" y2="18" stroke-opacity="0.45" />
+        </svg>
+      )}
+      {p.icon === 'pipeline' && (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 17C10 17 10 7 15 7h4" />
+          <circle cx="5" cy="17" r="2.2" fill="currentColor" stroke="none" />
+          <circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none" />
+          <circle cx="19" cy="7" r="2.2" fill="currentColor" stroke="none" />
+        </svg>
+      )}
+      {p.icon === 'puls' && (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke-dasharray="4 3" />
+          <circle cx="12" cy="12" r="5.5" stroke-opacity="0.75" />
+          <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+        </svg>
+      )}
+    </button>
+  ))}
+</nav>
+
+
+----- FILE: src/app.js -----
+const modal = document.getElementById("inspector");
+    const imgEl = document.getElementById("inspector-img");
+    const titleEl = document.getElementById("inspector-title");
+    const zoomReadout = document.getElementById("zoom-readout");
+    const toggleBtn = document.getElementById("toggle-mode");
+    const openRaw = document.getElementById("open-raw");
+
+    let zoom = 1;
+    let currentSrc = "";
+    let altSrc = "";
+    let altLabel = "SWITCH";
+
+    function applyZoom() {
+      imgEl.style.transform = `scale(${zoom})`;
+      zoomReadout.textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    function openInspector(src, title, nextAltSrc, nextAltLabel) {
+      currentSrc = src;
+      altSrc = nextAltSrc || "";
+      altLabel = nextAltLabel || "SWITCH";
+      zoom = 1;
+      imgEl.src = currentSrc;
+      titleEl.textContent = title;
+      openRaw.href = currentSrc;
+      toggleBtn.textContent = altLabel;
+      toggleBtn.style.display = altSrc ? "inline-block" : "none";
+      applyZoom();
+      modal.classList.add("open");
+    }
+
+    function closeInspector() {
+      modal.classList.remove("open");
+      imgEl.src = "";
+    }
+
+    document.querySelectorAll("[data-inspect]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openInspector(el.src, el.dataset.title, el.dataset.altSrc, el.dataset.altLabel);
+      });
+    });
+
+    document.querySelectorAll("[data-trigger]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openInspector(btn.dataset.trigger, btn.dataset.title, btn.dataset.altSrc, btn.dataset.altLabel);
+      });
+    });
+
+    document.getElementById("zoom-in").addEventListener("click", () => {
+      zoom = Math.min(3, +(zoom + 0.25).toFixed(2));
+      applyZoom();
+    });
+
+    document.getElementById("zoom-out").addEventListener("click", () => {
+      zoom = Math.max(0.5, +(zoom - 0.25).toFixed(2));
+      applyZoom();
+    });
+
+    document.getElementById("zoom-reset").addEventListener("click", () => {
+      zoom = 1;
+      applyZoom();
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      if (!altSrc) return;
+      const prev = currentSrc;
+      currentSrc = altSrc;
+      altSrc = prev;
+      imgEl.src = currentSrc;
+      openRaw.href = currentSrc;
+      toggleBtn.textContent = currentSrc.includes("animation") ? "VIEW BLUEPRINT" : "VIEW MOTION";
+    });
+
+    document.getElementById("close-modal").addEventListener("click", closeInspector);
+    document.getElementById("modal-stage").addEventListener("click", (e) => {
+      if (e.target.id === "modal-stage") closeInspector();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeInspector();
+    });
+    // --- Synchronized Web Audio Engine (Zero Dependencies) ---
+    const TELEMETRY = [
+      { phase: "DAWN",      el: 8.0,  bpm: 58,  load: 0.18 },
+      { phase: "WARMUP",    el: 22.0, bpm: 82,  load: 0.36 },
+      { phase: "ASCENT",    el: 44.5, bpm: 118, load: 0.65 },
+      { phase: "PEAK",      el: 68.0, bpm: 158, load: 0.94 },
+      { phase: "ZENITH",    el: 78.5, bpm: 164, load: 0.98 },
+      { phase: "ENDURANCE", el: 58.0, bpm: 134, load: 0.76 },
+      { phase: "DRIFT",     el: 32.0, bpm: 96,  load: 0.44 },
+      { phase: "DUSK",      el: 10.0, bpm: 62,  load: 0.20 }
+    ];
+    const CYCLE_MS = 10000;
+    const audioBtn = document.getElementById("audio-toggle");
+    const modalAudioBtn = document.getElementById("modal-audio-toggle");
+    const volSlider = document.getElementById("volume-slider");
+    let currentVolume = parseFloat(volSlider.value);
+
+    function setAudioLabels(text, isActive) {
+      audioBtn.textContent = text;
+      modalAudioBtn.textContent = text;
+      audioBtn.classList.toggle("active", isActive);
+      modalAudioBtn.classList.toggle("active", isActive);
+    }
+
+    let audioCtx = null;
+    let masterGain = null;
+    let droneOsc = null;
+    let filterNode = null;
+    let audioOn = false;
+    let rafId = null;
+    let startTime = 0;
+    let nextBeatTime = 0;
+
+    function triggerHeartbeat(bpm, load) {
+      if (!audioCtx || !audioOn) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(68 + load * 26, now);
+      osc.frequency.exponentialRampToValueAtTime(34, now + 0.14);
+
+      const peak = 0.08 + load * 0.14;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    }
+
+    function updateAudioLoop(ts) {
+      if (!audioOn) return;
+      const elapsed = (ts - startTime) % CYCLE_MS;
+      const progress = elapsed / CYCLE_MS;
+      const scaled = progress * TELEMETRY.length;
+      const idx = Math.floor(scaled) % TELEMETRY.length;
+      const nextIdx = (idx + 1) % TELEMETRY.length;
+      const frac = scaled - Math.floor(scaled);
+
+      const cur = TELEMETRY[idx];
+      const nxt = TELEMETRY[nextIdx];
+      const el = cur.el + (nxt.el - cur.el) * frac;
+      const bpm = cur.bpm + (nxt.bpm - cur.bpm) * frac;
+      const load = cur.load + (nxt.load - cur.load) * frac;
+
+      // Solar elevation -> drone frequency (110 Hz to 240 Hz)
+      const now = audioCtx.currentTime;
+      const freq = 110 + (el / 80) * 130;
+      droneOsc.frequency.setTargetAtTime(freq, now, 0.08);
+      filterNode.frequency.setTargetAtTime(220 + load * 900, now, 0.08);
+
+      // BPM -> rhythmic pulse
+      const beatIntervalMs = 60000 / bpm;
+      if (ts >= nextBeatTime) {
+        triggerHeartbeat(bpm, load);
+        nextBeatTime = ts + beatIntervalMs;
+      }
+
+      setAudioLabels(`AUDIO: ${cur.phase}`, true);
+      rafId = requestAnimationFrame(updateAudioLoop);
+    }
+
+    function startAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.25;
+
+        filterNode = audioCtx.createBiquadFilter();
+        filterNode.type = "lowpass";
+        filterNode.frequency.value = 320;
+        filterNode.Q.value = 3.5;
+
+        droneOsc = audioCtx.createOscillator();
+        droneOsc.type = "triangle";
+        droneOsc.frequency.value = 110;
+
+        droneOsc.connect(filterNode);
+        filterNode.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        droneOsc.start();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      masterGain.gain.setTargetAtTime(currentVolume, audioCtx.currentTime, 0.08);
+      audioOn = true;
+      setAudioLabels("AUDIO: ON", true);
+      startTime = performance.now();
+      nextBeatTime = startTime;
+      rafId = requestAnimationFrame(updateAudioLoop);
+    }
+
+    function stopAudio() {
+      audioOn = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+      }
+      setAudioLabels("AUDIO: OFF", false);
+    }
+
+    function toggleAudio() {
+      if (audioOn) stopAudio();
+      else startAudio();
+    }
+
+    audioBtn.addEventListener("click", toggleAudio);
+    modalAudioBtn.addEventListener("click", toggleAudio);
+    volSlider.addEventListener("input", () => {
+      currentVolume = parseFloat(volSlider.value);
+      if (audioOn && masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(currentVolume, audioCtx.currentTime, 0.04);
+      }
+    });
+    // --- Project 02: Pipeline-to-Motion Data-Pulse Engine ---
+    const p2AudioBtn = document.getElementById("p2-audio-toggle");
+    const P2_STAGES = [
+      { stage: "INGEST",    freq: 440, delayMs: 0 },
+      { stage: "TRANSFORM", freq: 523.25, delayMs: 450 },
+      { stage: "VALIDATE",  freq: 659.25, delayMs: 900 },
+      { stage: "RENDER",    freq: 783.99, delayMs: 1350 },
+      { stage: "PUBLISH",   freq: 987.77, delayMs: 1850 }
+    ];
+    const P2_CYCLE_MS = 2600;
+    let p2AudioOn = false;
+    let p2TimerId = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = currentVolume;
+
+        filterNode = audioCtx.createBiquadFilter();
+        filterNode.type = "lowpass";
+        filterNode.frequency.value = 320;
+        filterNode.Q.value = 3.5;
+
+        droneOsc = audioCtx.createOscillator();
+        droneOsc.type = "triangle";
+        droneOsc.frequency.value = 110;
+
+        droneOsc.connect(filterNode);
+        filterNode.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+        droneOsc.start();
+        // Mute drone initially if only P2 pulse is running
+        if (!audioOn) filterNode.frequency.value = 0;
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playDataBlip(freq) {
+      if (!audioCtx || !p2AudioOn) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.12, now + 0.045);
+
+      const peak = Math.max(0.02, currentVolume * 0.45);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    }
+
+    function runP2Cycle() {
+      if (!p2AudioOn) return;
+      P2_STAGES.forEach((s) => {
+        setTimeout(() => {
+          if (!p2AudioOn) return;
+          playDataBlip(s.freq);
+          p2AudioBtn.textContent = `PULSE: ${s.stage}`;
+        }, s.delayMs);
+      });
+    }
+
+    function startP2Audio() {
+      ensureAudioContext();
+      p2AudioOn = true;
+      p2AudioBtn.classList.add("active");
+      runP2Cycle();
+      p2TimerId = setInterval(runP2Cycle, P2_CYCLE_MS);
+    }
+
+    function stopP2Audio() {
+      p2AudioOn = false;
+      if (p2TimerId) clearInterval(p2TimerId);
+      p2AudioBtn.classList.remove("active");
+      p2AudioBtn.textContent = "PULSE: OFF";
+    }
+
+    if (p2AudioBtn) {
+      p2AudioBtn.addEventListener("click", () => {
+        if (p2AudioOn) stopP2Audio();
+        else startP2Audio();
+      });
+    }
+    // --- Unified Inspector Modal Audio Sync (Project 01 <-> Project 02) ---
+    let activeModalProject = "helio"; // "helio" | "pipeline"
+
+    function detectProjectFromSrc(src) {
+      if (src && src.includes("pipeline-to-motion")) return "pipeline";
+      return "helio";
+    }
+
+    function syncModalAudioButton() {
+      const mBtn = document.getElementById("modal-audio-toggle");
+      if (!mBtn) return;
+      if (activeModalProject === "pipeline") {
+        mBtn.classList.toggle("active", p2AudioOn);
+        mBtn.textContent = p2AudioOn
+          ? (p2AudioBtn ? p2AudioBtn.textContent : "PULSE: ON")
+          : "PULSE: OFF";
+      } else {
+        mBtn.classList.toggle("active", audioOn);
+        mBtn.textContent = audioOn
+          ? (audioBtn ? audioBtn.textContent : "AUDIO: ON")
+          : "AUDIO: OFF";
+      }
+    }
+
+    // Hook into modal image changes so opening or switching SVGs updates the target engine
+    const modalImgEl = document.getElementById("modal-img");
+    if (modalImgEl) {
+      const srcObserver = new MutationObserver(() => {
+        activeModalProject = detectProjectFromSrc(modalImgEl.getAttribute("src") || "");
+        syncModalAudioButton();
+      });
+      srcObserver.observe(modalImgEl, { attributes: true, attributeFilter: ["src"] });
+    }
+
+    // Replace modal audio button click handler so it routes to the active project engine
+    const oldModalAudioBtn = document.getElementById("modal-audio-toggle");
+    if (oldModalAudioBtn) {
+      const newModalAudioBtn = oldModalAudioBtn.cloneNode(true);
+      oldModalAudioBtn.parentNode.replaceChild(newModalAudioBtn, oldModalAudioBtn);
+
+      newModalAudioBtn.addEventListener("click", () => {
+        if (activeModalProject === "pipeline") {
+          if (typeof audioOn !== "undefined" && audioOn && typeof stopAudio === "function") {
+            stopAudio();
+          }
+          if (p2AudioOn) stopP2Audio();
+          else startP2Audio();
+        } else {
+          if (p2AudioOn) stopP2Audio();
+          if (typeof audioOn !== "undefined" && audioOn) {
+            if (typeof stopAudio === "function") stopAudio();
+          } else {
+            if (typeof startAudio === "function") startAudio();
+          }
+        }
+        syncModalAudioButton();
+      });
+    }
+
+    // Keep modal button label in sync while Project 02 cycles through stages
+    const origRunP2Cycle = runP2Cycle;
+    runP2Cycle = function () {
+      if (!p2AudioOn) return;
+      P2_STAGES.forEach((s) => {
+        setTimeout(() => {
+          if (!p2AudioOn) return;
+          playDataBlip(s.freq);
+          if (p2AudioBtn) p2AudioBtn.textContent = `PULSE: ${s.stage}`;
+          if (activeModalProject === "pipeline") syncModalAudioButton();
+        }, s.delayMs);
+      });
+    };
+
+// --- JAKO Vault Achromatic Theme Switcher ---
+(function initAchromaticToggle() {
+  const trigger = document.getElementById("acromatic-toggle-trigger");
+  if (!trigger) return;
+
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const htmlNode = document.documentElement;
+    const currentTheme = htmlNode.getAttribute("data-theme") || "dark";
+    const nextTheme = currentTheme === "dark" ? "white" : "dark";
+    htmlNode.setAttribute("data-theme", nextTheme);
+    if (navigator.vibrate) navigator.vibrate([20, 10]);
+  });
+})();
+
+
+----- FILE: src/styles.css -----
+:root {
+  --bg: #05070a;
+  --surface: #0b0f17;
+  --card: #0a0f18;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #64748b;
+  --cyan: #00d2fe;
+  --blue: #3b82f6;
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+header, main, footer {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+}
+
+header p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  letter-spacing: 0.06em;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+/* PROJECT CARD */
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.project-title {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.project-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.project-concept {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  border-left: 2px solid var(--cyan);
+  padding-left: 0.85rem;
+}
+
+.project-concept strong {
+  color: var(--text);
+  letter-spacing: 0.08em;
+}
+
+/* INPUT -> PROCESS -> OUTPUT STRIP */
+.project-ipo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ipo-step {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ipo-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+.ipo-value {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+/* MEDIA GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+figure {
+  background: #06090f;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+figure:hover {
+  border-color: var(--cyan);
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: zoom-in;
+}
+
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+button, .btn-link {
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+button:hover, .btn-link:hover, button.active {
+  border-color: var(--cyan);
+  background: rgba(0, 210, 254, 0.08);
+}
+
+/* INSPECTOR MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(5, 7, 10, 0.94);
+  display: none;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+}
+
+.modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.modal-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 1rem 0;
+}
+
+.modal-stage img {
+  max-width: 100%;
+  max-height: 82vh;
+  transition: transform 0.2s ease;
+}
+
+/* FOOTER */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .project-ipo, .grid {
+    grid-template-columns: 1fr;
+  }
+  header, main, footer {
+    padding: 1.25rem 1rem;
+  }
+  .project {
+    padding: 1rem;
+  }
+}
+
+/* === NEW JAKO HEADER (LOGO EXTREME LEFT) === */
+header.jako-header {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.jako-logo-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.jako-logo-link:hover {
+  color: var(--cyan);
+}
+
+.jako-logo-svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+/* === FIXED SHELL: HEADER & FOOTER ALWAYS VISIBLE, MAIN SCROLLS === */
+html, body {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header.jako-header {
+  flex-shrink: 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 50;
+}
+
+.jako-github-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.jako-github-link:hover {
+  color: var(--cyan);
+}
+
+.jako-github-link svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+}
+
+footer.jako-footer {
+  flex-shrink: 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 50;
+}
+
+.jako-footer-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* === FIXED SHELL: HEADER & FOOTER ALWAYS VISIBLE, MAIN SCROLLS === */
+html, body {
+  height: 100dvh;
+  overflow: hidden;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header.jako-header {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 50;
+}
+
+.jako-github-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.jako-github-link:hover {
+  color: var(--cyan);
+}
+
+.jako-github-link svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+}
+
+footer.jako-footer {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 50;
+}
+
+.jako-footer-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* === FIX: .container IS THE FLEX SHELL === */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+
+----- FILE: src/styles/global.css -----
+:root {
+  --bg: #000000;
+  --surface: #070b0f;
+  --stage-bg: radial-gradient(circle at center, #061016 0%, #000000 72%);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-hover: rgba(255, 255, 255, 0.3);
+  --text: #f5f7fa;
+  --concept: #aeb9c6;
+  --muted: #6f7c8a;
+  --accent: #00d2fe;
+  --accent-bg: rgba(0, 210, 254, 0.08);
+}
+
+:root[data-theme='light'] {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --stage-bg: radial-gradient(circle at center, #ffffff 0%, #e9edf2 100%);
+  --border: rgba(15, 23, 42, 0.14);
+  --border-hover: rgba(15, 23, 42, 0.32);
+  --text: #0d1117;
+  --concept: #3b4654;
+  --muted: #5f6c7b;
+  --accent: #0088b3;
+  --accent-bg: rgba(0, 136, 179, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100vw;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto auto;
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
+  padding: 12px 16px 10px;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  min-width: 0;
+}
+
+.brand,
+.gh-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.gh-link {
+  color: var(--muted);
+}
+
+.brand:hover,
+.gh-link:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.brand svg,
+.gh-link svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Sub-header: Title + Specs on the left | Audio + Mode Switch + Theme Switch on the right */
+.subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.meta-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#meta-top-title {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+#meta-bottom-specs {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-btn,
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 10px;
+  min-width: 36px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.icon-btn:hover,
+.dock-btn:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+.dock-btn.active,
+.icon-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.icon-btn svg,
+.dock-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--stage-bg);
+}
+
+.stage-asset {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Bottom deck: Concept alone + Project dock */
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+#meta-concept {
+  width: 100%;
+  font-size: 11px;
+  color: var(--concept);
+  text-align: right;
+  line-height: 1.4;
+}
+
+.project-dock {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+  text-align: right;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  min-width: 0;
+}
+

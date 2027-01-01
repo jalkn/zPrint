@@ -13,10 +13,10 @@ export interface JakoProject {
 export const PROJECTS: JakoProject[] = [
   {
     slug: 'helio-convergence',
-    label: 'SUNWATCH',
-    title: 'SUNWATCH',
-    specs: 'AZIMUTH / ELEVATION · SOLAR GEOMETRY · REAL-TIME',
-    concept: 'Maps live solar azimuth and elevation into a breathing two-triangle horizon.',
+    label: 'CARDS',
+    title: 'BUSINESS CARDS',
+    specs: '9 × 5 CM · 4×0 / 4×4 · 2–3 BUSINESS DAYS',
+    concept: 'Standard and laminated business cards. Starting at 45,000 COP for 100 units.',
     diagram: '/projects/helio-convergence/diagram.svg',
     animation: '/projects/helio-convergence/animation.svg',
     audioFreqs: [196, 293.66, 392],
@@ -45,3 +45,4 @@ export const PROJECTS: JakoProject[] = [
     icon: 'puls',
   },
 ];
+

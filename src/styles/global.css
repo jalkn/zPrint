@@ -230,3 +230,45 @@ body {
   color: var(--muted);
   min-width: 0;
 }
+
+.zprint-logo-img {
+  height: 18px;
+  width: auto;
+  display: block;
+  filter: invert(1);
+  transition: filter 0.2s ease, opacity 0.15s ease;
+}
+
+:root[data-theme='light'] .zprint-logo-img {
+  filter: none;
+}
+
+.brand:hover .zprint-logo-img {
+  filter: invert(1) drop-shadow(0 0 6px rgba(0, 210, 254, 0.55));
+}
+
+:root[data-theme='light'] .brand:hover .zprint-logo-img {
+  filter: none;
+  opacity: 0.75;
+}
+
+.zprint-logo-img {
+  height: 18px;
+  width: auto;
+  display: block;
+  filter: invert(1);
+  transition: filter 0.2s ease, opacity 0.15s ease;
+}
+
+:root[data-theme='light'] .zprint-logo-img {
+  filter: none;
+}
+
+.brand:hover .zprint-logo-img {
+  filter: invert(1) drop-shadow(0 0 6px rgba(0, 210, 254, 0.55));
+}
+
+:root[data-theme='light'] .brand:hover .zprint-logo-img {
+  filter: none;
+  opacity: 0.75;
+}
