@@ -338,3 +338,64 @@ body {
 .stage.is-visualize .stage-asset.is-vertical {
   transform: perspective(1100px) rotateX(24deg) rotateZ(86deg) scale(0.72);
 }
+
+/* Header workflow buttons (extreme right) */
+.header-modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-mode-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.header-mode-btn:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+.header-mode-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* Footer with GitHub icon */
+.site-footer.footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 6px;
+}
+
+.site-footer .gh-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.site-footer .gh-link:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* White card toggle (works inside both Dark and Light mode) */
+.stage-asset.is-card-white {
+  filter: brightness(0) invert(1);
+}
+
+.stage.is-visualize .stage-asset.is-card-white {
+  filter: brightness(0) invert(1) drop-shadow(0 28px 34px rgba(0, 0, 0, 0.55));
+}
