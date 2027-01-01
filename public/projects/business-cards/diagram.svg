@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500">
+  <rect width="900" height="500" fill="#000000"/>
+  <!-- Trim & bleed box -->
+  <rect x="115" y="75" width="670" height="350" fill="none" stroke="#00D2FE" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+  <rect x="130" y="90" width="640" height="320" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="160" y="120" width="580" height="260" fill="none" stroke="#00D2FE" stroke-width="1" stroke-dasharray="6 4"/>
+  <!-- Center crosshairs -->
+  <line x1="450" y1="60" x2="450" y2="440" stroke="#FFFFFF" stroke-opacity="0.18" stroke-dasharray="3 5"/>
+  <line x1="100" y1="250" x2="800" y2="250" stroke="#FFFFFF" stroke-opacity="0.18" stroke-dasharray="3 5"/>
+  <!-- Labels -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">
+    <text x="450" y="50" fill="#FFFFFF" text-anchor="middle">TRIM: 90 MM (9.0 CM)</text>
+    <text x="450" y="460" fill="#00D2FE" text-anchor="middle">BLEED: 96 × 56 MM · SAFE ZONE: 80 × 40 MM</text>
+    <text x="58" y="250" fill="#FFFFFF" text-anchor="middle" transform="rotate(-90 58 250)">50 MM (5.0 CM)</text>
+    <text x="450" y="242" fill="#00D2FE" text-anchor="middle">BLUEPRINT · 300 DPI · CMYK</text>
+    <text x="450" y="266" fill="#8A99A8" text-anchor="middle">4×0 / 4×4 · MATTE / GLOSS / SOFT-TOUCH</text>
+  </g>
+</svg>

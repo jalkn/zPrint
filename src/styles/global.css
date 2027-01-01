@@ -232,7 +232,7 @@ body {
 }
 
 .zprint-logo-img {
-  height: 18px;
+  height: 28px;
   width: auto;
   display: block;
   filter: invert(1);
@@ -253,7 +253,7 @@ body {
 }
 
 .zprint-logo-img {
-  height: 18px;
+  height: 28px;
   width: auto;
   display: block;
   filter: invert(1);
@@ -271,4 +271,12 @@ body {
 :root[data-theme='light'] .brand:hover .zprint-logo-img {
   filter: none;
   opacity: 0.75;
+}
+
+.stage-asset {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-asset.is-vertical {
+  transform: rotate(90deg) scale(0.72);
 }

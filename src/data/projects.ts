@@ -12,13 +12,13 @@ export interface JakoProject {
 
 export const PROJECTS: JakoProject[] = [
   {
-    slug: 'helio-convergence',
+    slug: 'business-cards',
     label: 'CARDS',
     title: 'BUSINESS CARDS',
     specs: '9 × 5 CM · 4×0 / 4×4 · 2–3 BUSINESS DAYS',
     concept: 'Standard and laminated business cards. Starting at 45,000 COP for 100 units.',
-    diagram: '/projects/helio-convergence/diagram.svg',
-    animation: '/projects/helio-convergence/animation.svg',
+    diagram: '/projects/business-cards/diagram.svg',
+    animation: '/projects/business-cards/animation.svg',
     audioFreqs: [196, 293.66, 392],
     icon: 'helio',
   },
@@ -45,4 +45,5 @@ export const PROJECTS: JakoProject[] = [
     icon: 'puls',
   },
 ];
+
 
