@@ -413,3 +413,36 @@ body {
   align-items: center;
   gap: 8px;
 }
+
+/* Mode-specific toolbar & deck visibility */
+.app-shell[data-flow='design'] #theme-toggle {
+  display: none;
+}
+
+.app-shell[data-flow='visualize'] #card-color-toggle,
+.app-shell[data-flow='visualize'] #orient-toggle,
+.app-shell[data-flow='visualize'] #mode-toggle {
+  display: none;
+}
+
+.app-shell[data-flow='produce'] .control-group {
+  display: none;
+}
+
+.app-shell .deck {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app-shell[data-flow='produce'] .deck {
+  display: flex;
+}
+
+#meta-deck-title {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text);
+  text-align: left;
+}
