@@ -43,6 +43,16 @@ const initial = PROJECTS[0];
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
         </button>
+
+        <div class="deck-controls">
+          <Dock projects={PROJECTS} />
+          <button type="button" id="next-project" class="icon-btn" aria-label="Next product" title="Switch to next product">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -54,19 +64,6 @@ const initial = PROJECTS[0];
         alt={initial.title}
       />
     </main>
-
-    <section class="deck" aria-label="Product title and selector">
-      <div id="meta-deck-title">{initial.title} · {initial.size}</div>
-      <div class="deck-controls">
-        <Dock projects={PROJECTS} />
-        <button type="button" id="next-project" class="icon-btn" aria-label="Next product" title="Switch to next product">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        </button>
-      </div>
-    </section>
 
     <footer class="site-footer footer-bar" aria-label="Footer">
       <a class="gh-link" href="https://github.com/jalkn/jakoTech" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
@@ -87,7 +84,6 @@ const initial = PROJECTS[0];
     const stageImg = document.getElementById('stage-img');
     const titleEl = document.getElementById('meta-top-title');
     const specsEl = document.getElementById('meta-bottom-specs');
-    const deckTitleEl = document.getElementById('meta-deck-title');
     const cardColorBtn = document.getElementById('card-color-toggle');
     const cardColorIcon = document.getElementById('card-color-icon');
     const orientBtn = document.getElementById('orient-toggle');
@@ -143,7 +139,6 @@ const initial = PROJECTS[0];
       stageEl.classList.toggle('is-visualize', currentFlow === 'visualize');
       titleEl.textContent = p.title;
       specsEl.textContent = p.specs.replace(p.size, activeSize);
-      deckTitleEl.textContent = `${p.title} · ${activeSize}`;
 
       if (isCardWhite) {
         cardColorIcon.innerHTML = CARD_WHITE_ICON;

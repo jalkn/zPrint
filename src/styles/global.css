@@ -446,3 +446,29 @@ body {
   color: var(--text);
   text-align: left;
 }
+
+/* Mode-specific subbar controls (right side below header) */
+.app-shell[data-flow='design'] #theme-toggle,
+.app-shell[data-flow='design'] .deck-controls {
+  display: none;
+}
+
+.app-shell[data-flow='visualize'] #card-color-toggle,
+.app-shell[data-flow='visualize'] #orient-toggle,
+.app-shell[data-flow='visualize'] #mode-toggle,
+.app-shell[data-flow='visualize'] .deck-controls {
+  display: none;
+}
+
+.app-shell[data-flow='produce'] #card-color-toggle,
+.app-shell[data-flow='produce'] #orient-toggle,
+.app-shell[data-flow='produce'] #mode-toggle,
+.app-shell[data-flow='produce'] #theme-toggle {
+  display: none;
+}
+
+.app-shell[data-flow='produce'] .deck-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
