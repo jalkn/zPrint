@@ -1,0 +1,215 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Dock from '../components/Dock.astro';
+import { PROJECTS } from '../data/projects';
+
+const initial = PROJECTS[0];
+---
+<Layout title="JAKO // live.jako.world">
+  <div class="app-shell">
+    <Header />
+
+    <div class="subbar" aria-label="Project header and controls">
+      <div class="meta-left">
+        <span id="meta-top-title">{initial.title}</span>
+        <span id="meta-bottom-specs">{initial.specs}</span>
+      </div>
+
+      <div class="control-group">
+        <button type="button" id="audio-toggle" class="icon-btn" aria-label="Toggle audio" title="Audio: Off">
+          <svg id="audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+
+        <button type="button" id="mode-toggle" class="icon-btn" aria-label="Switch to diagram" title="Switch to Diagram">
+          <svg id="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="7" width="20" height="10" rx="5" />
+            <circle cx="8" cy="12" r="2.5" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to light mode" title="Switch to Light Mode">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <main class="stage">
+      <img
+        id="stage-img"
+        class="stage-asset"
+        src={initial.animation}
+        alt={initial.title}
+      />
+    </main>
+
+    <section class="deck" aria-label="Concept and project selector">
+      <div id="meta-concept">{initial.concept}</div>
+      <Dock projects={PROJECTS} />
+    </section>
+
+    <footer class="site-footer">JAKO.RESEARCH 2008-NOW</footer>
+  </div>
+
+  <script define:vars={{ PROJECTS }}>
+    let currentIndex = 0;
+    let currentMode = 'animation';
+    let audioCtx = null;
+    let activeOscs = [];
+    let isPlaying = false;
+
+    const stageImg = document.getElementById('stage-img');
+    const titleEl = document.getElementById('meta-top-title');
+    const specsEl = document.getElementById('meta-bottom-specs');
+    const conceptEl = document.getElementById('meta-concept');
+    const audioBtn = document.getElementById('audio-toggle');
+    const audioIcon = document.getElementById('audio-icon');
+    const modeToggleBtn = document.getElementById('mode-toggle');
+    const modeIcon = document.getElementById('mode-icon');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const dockBtns = Array.from(document.querySelectorAll('.dock-btn'));
+
+    const SPEAKER_OFF = `
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <line x1="23" y1="9" x2="17" y2="15" />
+      <line x1="17" y1="9" x2="23" y2="15" />
+    `;
+    const SPEAKER_ON = `
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+    `;
+    // Toggle switch icons for Motion (left) / Diagram (right)
+    const SWITCH_MOTION = `
+      <rect x="2" y="7" width="20" height="10" rx="5" />
+      <circle cx="8" cy="12" r="2.5" fill="currentColor" stroke="none" />
+    `;
+    const SWITCH_DIAGRAM = `
+      <rect x="2" y="7" width="20" height="10" rx="5" />
+      <circle cx="16" cy="12" r="2.5" fill="currentColor" stroke="none" />
+    `;
+    // Sun (shown in dark mode) / Moon (shown in light mode)
+    const ICON_SUN = `
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    `;
+    const ICON_MOON = `
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    `;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('jako-theme', theme);
+      if (theme === 'light') {
+        themeIcon.innerHTML = ICON_MOON;
+        themeToggleBtn.title = 'Switch to Dark Mode';
+        themeToggleBtn.setAttribute('aria-label', 'Switch to dark mode');
+      } else {
+        themeIcon.innerHTML = ICON_SUN;
+        themeToggleBtn.title = 'Switch to Light Mode';
+        themeToggleBtn.setAttribute('aria-label', 'Switch to light mode');
+      }
+    }
+
+    function stopAudio() {
+      activeOscs.forEach((osc) => {
+        try { osc.stop(); osc.disconnect(); } catch {}
+      });
+      activeOscs = [];
+      isPlaying = false;
+      audioBtn.classList.remove('active');
+      audioBtn.title = 'Audio: Off';
+      audioIcon.innerHTML = SPEAKER_OFF;
+    }
+
+    function startAudio(freqs) {
+      stopAudio();
+      if (currentMode === 'diagram') return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const master = audioCtx.createGain();
+      master.gain.value = 0.035;
+      master.connect(audioCtx.destination);
+
+      activeOscs = freqs.map((freq) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        osc.connect(master);
+        osc.start();
+        return osc;
+      });
+
+      isPlaying = true;
+      audioBtn.classList.add('active');
+      audioBtn.title = 'Audio: On';
+      audioIcon.innerHTML = SPEAKER_ON;
+    }
+
+    function render() {
+      const p = PROJECTS[currentIndex];
+      stageImg.src = currentMode === 'animation' ? p.animation : p.diagram;
+      stageImg.alt = p.title;
+      titleEl.textContent = p.title;
+      specsEl.textContent = p.specs;
+      conceptEl.textContent = p.concept;
+
+      if (currentMode === 'animation') {
+        modeIcon.innerHTML = SWITCH_MOTION;
+        modeToggleBtn.classList.remove('active');
+        modeToggleBtn.title = 'Mode: Motion (click for Diagram)';
+        modeToggleBtn.setAttribute('aria-label', 'Switch to diagram');
+        audioBtn.disabled = false;
+      } else {
+        modeIcon.innerHTML = SWITCH_DIAGRAM;
+        modeToggleBtn.classList.add('active');
+        modeToggleBtn.title = 'Mode: Diagram (click for Motion)';
+        modeToggleBtn.setAttribute('aria-label', 'Switch to motion');
+        stopAudio();
+        audioBtn.disabled = true;
+      }
+
+      dockBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentIndex));
+    }
+
+    dockBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopAudio();
+        currentIndex = Number(btn.dataset.projectTarget);
+        render();
+      });
+    });
+
+    modeToggleBtn.addEventListener('click', () => {
+      currentMode = currentMode === 'animation' ? 'diagram' : 'animation';
+      render();
+    });
+
+    audioBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        stopAudio();
+      } else {
+        startAudio(PROJECTS[currentIndex].audioFreqs);
+      }
+    });
+
+    themeToggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    applyTheme(localStorage.getItem('jako-theme') || 'dark');
+    render();
+  </script>
+</Layout>

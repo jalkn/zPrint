@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<defs>
+  <radialGradient id="bgGlow" cx="50%" cy="40%" r="70%">
+    <stop offset="0%" stop-color="#0C1929"/>
+    <stop offset="100%" stop-color="#05070A"/>
+  </radialGradient>
+  <filter id="cyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D2FE" fill-opacity="0.8"/>
+  </marker>
+</defs>
+<rect width="960" height="540" fill="url(#bgGlow)"/>
+<rect x="40" y="78" width="880" height="382" fill="#0B0F17" fill-opacity="0.55" stroke="#1E293B" stroke-width="1"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <line x1="124.0" y1="96" x2="124.0" y2="448" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="3 6" opacity="0.5"/>
+  <text x="124.0" y="104" text-anchor="middle" fill="#3B82F6" font-size="9.5" letter-spacing="1.4">INGEST</text>
+  <line x1="302.0" y1="96" x2="302.0" y2="448" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="3 6" opacity="0.5"/>
+  <text x="302.0" y="104" text-anchor="middle" fill="#3B82F6" font-size="9.5" letter-spacing="1.4">TRANSFORM</text>
+  <line x1="480.0" y1="96" x2="480.0" y2="448" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="3 6" opacity="0.5"/>
+  <text x="480.0" y="104" text-anchor="middle" fill="#3B82F6" font-size="9.5" letter-spacing="1.4">VALIDATE</text>
+  <line x1="658.0" y1="96" x2="658.0" y2="448" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="3 6" opacity="0.5"/>
+  <text x="658.0" y="104" text-anchor="middle" fill="#3B82F6" font-size="9.5" letter-spacing="1.4">RENDER</text>
+  <line x1="836.0" y1="96" x2="836.0" y2="448" stroke="#1E293B" stroke-width="0.8" stroke-dasharray="3 6" opacity="0.5"/>
+  <text x="836.0" y="104" text-anchor="middle" fill="#3B82F6" font-size="9.5" letter-spacing="1.4">PUBLISH</text>
+</g>
+<g id="edges" fill="none" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <path d="M188.0,149.0 C213.0,149.0 213.0,277.0 238.0,277.0" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="213.0" y="207.0" text-anchor="middle" fill="#64748B" font-size="8">config</text>
+  <path d="M188.0,405.0 C213.0,405.0 213.0,277.0 238.0,277.0" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="213.0" y="335.0" text-anchor="middle" fill="#64748B" font-size="8">stream</text>
+  <path d="M366.0,277.0 C391.0,277.0 391.0,149.0 416.0,149.0" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="391.0" y="207.0" text-anchor="middle" fill="#64748B" font-size="8">tokens</text>
+  <path d="M366.0,277.0 C391.0,277.0 391.0,405.0 416.0,405.0" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="391.0" y="335.0" text-anchor="middle" fill="#64748B" font-size="8">coords</text>
+  <path d="M544.0,149.0 C569.0,149.0 569.0,149.0 594.0,149.0" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="569.0" y="143.0" text-anchor="middle" fill="#64748B" font-size="8">static</text>
+  <path d="M544.0,405.0 C569.0,405.0 569.0,149.0 594.0,149.0" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="569.0" y="271.0" text-anchor="middle" fill="#64748B" font-size="8">paths</text>
+  <path d="M544.0,405.0 C569.0,405.0 569.0,405.0 594.0,405.0" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="569.0" y="399.0" text-anchor="middle" fill="#64748B" font-size="8">keyframes</text>
+  <path d="M722.0,149.0 C747.0,149.0 747.0,277.0 772.0,277.0" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="747.0" y="207.0" text-anchor="middle" fill="#64748B" font-size="8">bundle</text>
+  <path d="M722.0,405.0 C747.0,405.0 747.0,277.0 772.0,277.0" stroke="#3B82F6" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="747.0" y="335.0" text-anchor="middle" fill="#64748B" font-size="8">smil</text>
+</g>
+<g id="nodes" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+  <rect x="60.0" y="122.0" width="128" height="54" rx="2" fill="#0F172A" stroke="#00D2FE" stroke-opacity="0.7" stroke-width="1.2"/>
+  <rect x="60.0" y="122.0" width="3" height="54" fill="#00D2FE"/>
+  <circle cx="188.0" cy="149.0" r="2.6" fill="#00D2FE" filter="url(#cyanGlow)"/>
+  <text x="72.0" y="145.0" fill="#F8FAFC" font-size="10" font-weight="600" letter-spacing="0.4">project.json</text>
+  <text x="72.0" y="162.0" fill="#64748B" font-size="8.5" letter-spacing="0.6">12 ms · INGEST</text>
+  <rect x="60.0" y="378.0" width="128" height="54" rx="2" fill="#0F172A" stroke="#00D2FE" stroke-opacity="0.7" stroke-width="1.2"/>
+  <rect x="60.0" y="378.0" width="3" height="54" fill="#00D2FE"/>
+  <circle cx="188.0" cy="405.0" r="2.6" fill="#00D2FE" filter="url(#cyanGlow)"/>
+  <text x="72.0" y="401.0" fill="#F8FAFC" font-size="10" font-weight="600" letter-spacing="0.4">telemetry.csv</text>
+  <text x="72.0" y="418.0" fill="#64748B" font-size="8.5" letter-spacing="0.6">18 ms · INGEST</text>
+  <rect x="238.0" y="250.0" width="128" height="54" rx="2" fill="#0F172A" stroke="#00D2FE" stroke-opacity="0.7" stroke-width="1.2"/>
+  <rect x="238.0" y="250.0" width="3" height="54" fill="#00D2FE"/>
+  <circle cx="366.0" cy="277.0" r="2.6" fill="#00D2FE" filter="url(#cyanGlow)"/>
+  <text x="250.0" y="273.0" fill="#F8FAFC" font-size="10" font-weight="600" letter-spacing="0.4">SCHEMA PARSER</text>
+  <text x="250.0" y="290.0" fill="#64748B" font-size="8.5" letter-spacing="0.6">42 ms · TRANSFORM</text>
+  <rect x="416.0" y="122.0" width="128" height="54" rx="2" fill="#0F172A" stroke="#00D2FE" stroke-opacity="0.7" stroke-width="1.2"/>
+  <rect x="416.0" y="122.0" width="3" height="54" fill="#00D2FE"/>
+  <circle cx="544.0" cy="149.0" r="2.6" fill="#00D2FE" filter="url(#cyanGlow)"/>
+  <text x="428.0" y="145.0" fill="#F8FAFC" font-size="10" font-weight="600" letter-spacing="0.4">FIELD GUARD</text>
+  <text x="428.0" y="162.0" fill="#64748B" font-size="8.5" letter-spacing="0.6">28 ms · VALIDATE</text>
+  <rect x="416.0" y="378.0" width="128" height="54" rx="2" fill="#0F172A" stroke="#00D2FE" stroke-opacity="0.7" stroke-width="1.2"/>
+  <rect x="416.0" y="378.0" width="3" height="54" fill="#00D2FE"/>
+  <circle cx="544.0" cy="405.0" r="2.6" fill="#00D2FE" filter="url(#cyanGlow)"/>
+  <text x="428.0" y="401.0" fill="#F8FAFC" font-size="10" font-weight="600" letter-spacing="0.4">VECTOR ENGINE</text>
+  <text x="428.0" y="418.0" fill="#64748B" font-size="8.5" letter-spacing="0.6">64 ms · VALIDATE</text>
+  <rect x="594.0" y="122.0" width="128" height="54" rx="2" fill="#0F172A" stroke="#00D2FE" stroke-opacity="0.7" stroke-width="1.2"/>
+  <rect x="594.0" y="122.0" width="3" height="54" fill="#00D2FE"/>
+  <circle cx="722.0" cy="149.0" r="2.6" fill="#00D2FE" filter="url(#cyanGlow)"/>
+  <text x="606.0" y="145.0" fill="#F8FAFC" font-size="10" font-weight="600" letter-spacing="0.4">diagram.svg</text>
+  <text x="606.0" y="162.0" fill="#64748B" font-size="8.5" letter-spacing="0.6">35 ms · RENDER</text>
+  <rect x="594.0" y="378.0" width="128" height="54" rx="2" fill="#0F172A" stroke="#00D2FE" stroke-opacity="0.7" stroke-width="1.2"/>
+  <rect x="594.0" y="378.0" width="3" height="54" fill="#00D2FE"/>
+  <circle cx="722.0" cy="405.0" r="2.6" fill="#00D2FE" filter="url(#cyanGlow)"/>
+  <text x="606.0" y="401.0" fill="#F8FAFC" font-size="10" font-weight="600" letter-spacing="0.4">animation.svg</text>
+  <text x="606.0" y="418.0" fill="#64748B" font-size="8.5" letter-spacing="0.6">50 ms · RENDER</text>
+  <rect x="772.0" y="250.0" width="128" height="54" rx="2" fill="#0F172A" stroke="#00D2FE" stroke-opacity="0.7" stroke-width="1.2"/>
+  <rect x="772.0" y="250.0" width="3" height="54" fill="#00D2FE"/>
+  <circle cx="900.0" cy="277.0" r="2.6" fill="#00D2FE" filter="url(#cyanGlow)"/>
+  <text x="784.0" y="273.0" fill="#F8FAFC" font-size="10" font-weight="600" letter-spacing="0.4">GITHUB PAGES</text>
+  <text x="784.0" y="290.0" fill="#64748B" font-size="8.5" letter-spacing="0.6">95 ms · PUBLISH</text>
+</g>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, monospace"></g>
+</svg>

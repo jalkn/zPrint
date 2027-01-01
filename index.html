@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAKO — Generative Systems &amp; Motion Lab</title>
+  <style>
+:root {
+  --bg: #05070a;
+  --surface: #0b0f17;
+  --card: #0a0f18;
+  --border: #1e293b;
+  --text: #f8fafc;
+  --muted: #64748b;
+  --cyan: #00d2fe;
+  --blue: #3b82f6;
+}
+
+*, ::before, ::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+header, main, footer {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+}
+
+header p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  letter-spacing: 0.06em;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+/* PROJECT CARD */
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.project-title {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  color: var(--text);
+}
+
+.project-meta {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.project-concept {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  border-left: 2px solid var(--cyan);
+  padding-left: 0.85rem;
+}
+
+.project-concept strong {
+  color: var(--text);
+  letter-spacing: 0.08em;
+}
+
+/* INPUT -> PROCESS -> OUTPUT STRIP */
+.project-ipo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ipo-step {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ipo-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+}
+
+.ipo-value {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+/* MEDIA GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+figure {
+  background: #06090f;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+figure:hover {
+  border-color: var(--cyan);
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: zoom-in;
+}
+
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+button, .btn-link {
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.65rem;
+  font-family: inherit;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+button:hover, .btn-link:hover, button.active {
+  border-color: var(--cyan);
+  background: rgba(0, 210, 254, 0.08);
+}
+
+/* INSPECTOR MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(5, 7, 10, 0.94);
+  display: none;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+}
+
+.modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.modal-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 1rem 0;
+}
+
+.modal-stage img {
+  max-width: 100%;
+  max-height: 82vh;
+  transition: transform 0.2s ease;
+}
+
+/* FOOTER */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+@media (max-width: 768px) {
+  .project-ipo, .grid {
+    grid-template-columns: 1fr;
+  }
+  header, main, footer {
+    padding: 1.25rem 1rem;
+  }
+  .project {
+    padding: 1rem;
+  }
+}
+
+/* === NEW JAKO HEADER (LOGO EXTREME LEFT) === */
+header.jako-header {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.jako-logo-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.jako-logo-link:hover {
+  color: var(--cyan);
+}
+
+.jako-logo-svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
+/* === FIXED SHELL: HEADER & FOOTER ALWAYS VISIBLE, MAIN SCROLLS === */
+html, body {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header.jako-header {
+  flex-shrink: 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 50;
+}
+
+.jako-github-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.jako-github-link:hover {
+  color: var(--cyan);
+}
+
+.jako-github-link svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+}
+
+footer.jako-footer {
+  flex-shrink: 0;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 50;
+}
+
+.jako-footer-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* === FIXED SHELL: HEADER & FOOTER ALWAYS VISIBLE, MAIN SCROLLS === */
+html, body {
+  height: 100dvh;
+  overflow: hidden;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+header.jako-header {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 50;
+}
+
+.jako-github-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.jako-github-link:hover {
+  color: var(--cyan);
+}
+
+.jako-github-link svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow-y: auto;
+  padding: 2rem 1.5rem;
+}
+
+footer.jako-footer {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  z-index: 50;
+}
+
+.jako-footer-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* === FIX: .container IS THE FLEX SHELL === */
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+
+/* === MINIMALIST PROJECT CARDS & INFO POPOVER === */
+.project {
+  padding: 0.9rem;
+  gap: 0.9rem;
+}
+
+.info-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(5, 7, 10, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.info-overlay.open {
+  display: flex;
+}
+
+.info-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--cyan);
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.info-card pre {
+  font-family: inherit;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.info-card-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+/* === PROJECT DOCK (SCROLLABLE MENU ABOVE FOOTER) === */
+.project {
+  display: none;
+}
+
+.project.active-project {
+  display: flex;
+}
+
+.project-dock {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.dock-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.dock-btn:hover {
+  color: var(--text);
+  border-color: var(--cyan);
+}
+
+.dock-btn.active {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(0, 210, 254, 0.08);
+}
+
+
+/* === SINGLE-CARD FULL WIDTH VIEW === */
+.grid {
+  grid-template-columns: 1fr;
+}
+
+
+/* === INSPECTOR MODAL SCOPED INSIDE <main> (KEEPS HEADER, DOCK & FOOTER VISIBLE) === */
+main {
+  position: relative;
+}
+
+.modal {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg);
+}
+
+
+/* === INLINE CARD CONTROLS (NO INSPECTOR MODAL) === */
+figure img {
+  transition: transform 0.2s ease;
+  transform-origin: center center;
+}
+
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.inline-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.btn-tool {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+}
+
+.btn-tool:hover,
+.btn-tool.active {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(0, 210, 254, 0.08);
+}
+
+.zoom-readout {
+  font-size: 0.68rem;
+  min-width: 2.6rem;
+  text-align: center;
+  color: var(--text);
+}
+
+.inline-vol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.vol-slider-inline {
+  width: 68px;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+
+/* === SINGLE-ROW INLINE CONTROL BAR === */
+figcaption {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+figcaption > span:first-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.inline-tools {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 0.35rem;
+}
+
+.inline-tools .btn-tool,
+.inline-tools .zoom-readout,
+.inline-tools .inline-vol {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+figcaption .btn-info,
+figcaption .btn-toggle-view {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.vol-slider-inline {
+  width: 58px;
+}
+
+
+/* === MAX-HEIGHT NO-VERTICAL-SCROLL + HORIZONTAL PAN === */
+main {
+  overflow-y: hidden;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+}
+
+.project.active-project {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+figure {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  overflow-y: hidden;
+  overflow-x: auto;
+}
+
+figure img {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+
+figcaption {
+  flex-shrink: 0;
+}
+
+
+/* === NO SCROLL + FULL-WIDTH FIT + MINIMAL CONTROLS === */
+main {
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+}
+
+.project.active-project {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+figure {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 100%;
+  margin: 0;
+  overflow: hidden !important;
+}
+
+figure img {
+  flex: 0 1 auto;
+  min-height: 0;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  display: block;
+}
+
+figcaption {
+  flex-shrink: 0;
+  overflow: hidden !important;
+  justify-content: flex-end !important;
+  gap: 0.5rem;
+}
+
+
+/* === LOCKED CONTROL BAR ABOVE PROJECT DOCK === */
+.control-bar {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.5rem 1.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.control-bar .btn-tool {
+  white-space: nowrap;
+}
+
+
+/* === LOCKED METADATA BARS (OUTSIDE PROJECT CARD) === */
+.meta-bar {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 1.5rem;
+  background: var(--surface);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.meta-top {
+  border-bottom: 1px solid var(--border);
+}
+
+.meta-bottom {
+  border-top: 1px solid var(--border);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+}
+
+.meta-top .meta-left {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.meta-top .meta-right,
+.meta-bottom .meta-left {
+  color: var(--muted);
+}
+
+.meta-bottom .meta-right {
+  color: var(--cyan);
+}
+
+
+/* === SIMPLIFIED CENTERED META BARS === */
+.meta-bar {
+  justify-content: center !important;
+  text-align: center;
+}
+.meta-bottom .meta-left {
+  color: var(--muted);
+}
+
+
+/* === SINGLE BOTTOM META BAR (TITLE LEFT, SPECS RIGHT) === */
+.meta-bar.meta-bottom {
+  justify-content: space-between !important;
+  text-align: left;
+  padding: 0.45rem 1.5rem;
+}
+.meta-bottom #meta-bottom-title {
+  color: var(--cyan);
+  font-weight: 600;
+}
+.meta-bottom #meta-bottom-specs {
+  color: var(--muted);
+}
+
+
+/* === TITLE ABOVE, SPECS BELOW, DOCK RIGHT-ALIGNED === */
+.meta-bar.meta-top {
+  justify-content: flex-end !important;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 1.5rem;
+}
+.meta-top #meta-top-title {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+.meta-bar.meta-bottom {
+  justify-content: flex-end !important;
+  text-align: right;
+  border-top: 1px solid var(--border);
+  padding: 0.45rem 1.5rem;
+}
+.meta-bottom #meta-bottom-specs {
+  color: var(--muted);
+}
+
+.project-dock {
+  justify-content: flex-end !important;
+}
+
+
+/* === STACKED BOTTOM META PLAQUE (RIGHT-ALIGNED) === */
+.meta-stack {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  padding: 0.45rem 1.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.meta-stack .meta-bar {
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  justify-content: flex-end !important;
+  text-align: right;
+}
+.meta-stack #meta-top-title {
+  color: var(--cyan);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.meta-stack #meta-bottom-specs {
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+}
+
+</style>
+
+<style id="jako-icon-size">
+  header svg, header img, .brand-logo svg, .brand-logo img, .header-logo svg, .header-logo img {
+    height: 20px !important;
+    width: auto !important;
+  }
+</style>
+
+<style id="jako-dock-icons">
+  .dock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px !important;
+    min-width: 44px;
+  }
+  .dock-btn svg {
+    display: block;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="jako-header">
+      <a class="jako-logo-link" href="#top" aria-label="JAKO Home">
+        <svg class="jako-logo-svg" viewBox="0 0 100 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="10,11 66,11 82,33 26,33" />
+          <polygon points="32,42 60,42 70,55 42,55" />
+          <polygon points="13,64 76,64 93,86 30,86" />
+        </svg>
+      </a>
+      <a class="jako-github-link" href="https://github.com/jalkn" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+    </header>
+
+    <main>
+      <section class="project" id="helio-convergence">
+
+        
+
+        <div class="grid">
+          <figure>
+            <img
+              src="projects/helio-convergence/animation.svg"
+              alt="Helio-Biokinetic Convergence animated SVG loop"
+              data-inspect
+              data-title="01 — HELIO-BIOKINETIC // MOTION LOOP"
+              data-alt-src="projects/helio-convergence/diagram.svg"
+              data-alt-label="VIEW BLUEPRINT"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="project" id="pipeline-to-motion">
+
+        
+
+        <div class="grid">
+          <figure>
+            <img
+              src="projects/pipeline-to-motion/animation.svg"
+              alt="Pipeline-to-Motion animated SVG packet flow"
+              data-inspect
+              data-title="02 — PIPELINE-TO-MOTION // MOTION LOOP"
+              data-alt-src="projects/pipeline-to-motion/diagram.svg"
+              data-alt-label="VIEW BLUEPRINT"
+            />
+          </figure>
+        </div>
+      </section>
+      <section class="project" id="puls-sequencer">
+        <div class="grid">
+          <figure>
+            <img src="projects/puls-sequencer/animation.svg" alt="P.U.L.S. Kinetic Sequencer — Experimental Alphanumeric Dial" />
+          </figure>
+        </div>
+      </section>
+    </main>
+    <div class="meta-stack" aria-label="Project title and specs">
+      <div class="meta-bar meta-top" id="meta-top">
+        <span class="meta-left" id="meta-top-title">HELIO-BIOKINETIC MOTION LOOP</span>
+      </div>
+      <div class="meta-bar meta-bottom" id="meta-bottom">
+        <span class="meta-right" id="meta-bottom-specs">CYCLE 10s · NODES 240 · SMIL NATIVE</span>
+      </div>
+      <div class="meta-bar meta-concept" id="meta-concept" style="justify-content:flex-end; padding:3px 10px 5px; font-size:9px; line-height:1.2; letter-spacing:0.02em; text-transform:none; color:#7A9BB8; text-align:right; white-space:nowrap; border-top:1px solid #0F1F2E;">Connects solar position, heart rate, and kinetic load.</div>
+    </div>
+    <div class="control-bar" aria-label="Project controls">
+      <button type="button" class="btn-tool bar-audio-toggle" data-audio="off">AUDIO: OFF</button>
+      <label class="inline-vol" title="Volume">VOL <input type="range" class="vol-slider-inline" id="bar-vol" min="0" max="1" step="0.01" value="0.25" /></label>
+      <button type="button" class="btn-tool bar-diagram-btn" data-mode="anim">DIAGRAM</button>
+    </div>
+    <nav class="project-dock" aria-label="Projects">
+      <button type="button" class="dock-btn active" data-project-target="0" aria-label="HELIO" title="HELIO">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 16c3-7 15-7 18 0" stroke-dasharray="2 2.5"/>
+          <circle cx="12" cy="9" r="3" fill="currentColor" stroke="none"/>
+          <line x1="2" y1="18" x2="22" y2="18" stroke-opacity="0.45"/>
+        </svg>
+      </button>
+      <button type="button" class="dock-btn" data-project-target="1" aria-label="PIPELINE" title="PIPELINE">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 17C10 17 10 7 15 7h4"/>
+          <circle cx="5" cy="17" r="2.2" fill="currentColor" stroke="none"/>
+          <circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>
+          <circle cx="19" cy="7" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <button type="button" class="dock-btn" data-project-target="2" aria-label="P.U.L.S." title="P.U.L.S.">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke-dasharray="4 3"/>
+          <circle cx="12" cy="12" r="5.5" stroke-opacity="0.75"/>
+          <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+    </nav>
+    <footer class="jako-footer">
+      <span class="jako-footer-text">JAKO.RESEARCH 2008-NOW</span>
+    </footer>
+  </div>
+
+  
+  <script>
+    (() => {
+      const overlay = document.getElementById("info-overlay");
+      const textEl = document.getElementById("info-text");
+      const closeBtn = document.getElementById("info-close");
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-info");
+        if (btn) {
+          textEl.textContent = btn.getAttribute("data-info") || "";
+          overlay.classList.add("open");
+        } else if (e.target === overlay || e.target === closeBtn) {
+          overlay.classList.remove("open");
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") overlay.classList.remove("open");
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const projects = Array.from(document.querySelectorAll(".project"));
+      const buttons = Array.from(document.querySelectorAll(".dock-btn"));
+      const main = document.querySelector("main");
+
+      function showProject(index) {
+        projects.forEach((p, i) => p.classList.toggle("active-project", i === index));
+        buttons.forEach((b, i) => b.classList.toggle("active", i === index));
+        if (main) main.scrollTop = 0;
+
+        // Hard-stop Web Audio immediately if active
+        const audioBtn = Array.from(document.querySelectorAll("#inspector button"))
+          .find((b) => /AUDIO:\s*ON/i.test(b.textContent || ""));
+        if (audioBtn) audioBtn.click();
+
+        // Fallback: suspend any exposed AudioContext instance
+        if (window.audioCtx && window.audioCtx.state === "running") {
+          window.audioCtx.suspend();
+        }
+
+        // Reset volume slider to its default value and sync any input listener
+        const volSlider = document.querySelector('#inspector input[type="range"]');
+        if (volSlider) {
+          volSlider.value = volSlider.defaultValue || volSlider.getAttribute("value") || "0.5";
+          volSlider.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+
+        // Auto-close inspector modal (and INFO overlay) when switching projects
+        const inspector = document.getElementById("inspector");
+        if (inspector && (inspector.classList.contains("open") || inspector.getAttribute("aria-hidden") === "false")) {
+          const closeBtn = inspector.querySelector("[data-close], #close-inspector, .btn-close, button");
+          if (closeBtn && /close|esc/i.test(closeBtn.textContent)) {
+            closeBtn.click();
+          } else {
+            inspector.classList.remove("open", "active");
+            inspector.setAttribute("aria-hidden", "true");
+            document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+          }
+        }
+        const infoOverlay = document.getElementById("info-overlay");
+        if (infoOverlay) infoOverlay.classList.remove("open");
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showProject(Number(btn.getAttribute("data-project-target")));
+        });
+      });
+
+      if (projects.length) showProject(0);
+    })();
+  </script>
+  <script>
+    (() => {
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-toggle-view");
+        if (!btn) return;
+        const fig = btn.closest("figure");
+        const img = fig ? fig.querySelector("img") : null;
+        const captionLabel = fig ? fig.querySelector("figcaption > span:first-child") : null;
+        if (!img) return;
+
+        const isAnim = btn.getAttribute("data-mode") === "anim";
+        const nextSrc = isAnim ? btn.getAttribute("data-diagram") : btn.getAttribute("data-anim");
+
+        img.setAttribute("src", nextSrc);
+        btn.setAttribute("data-mode", isAnim ? "diagram" : "anim");
+        btn.textContent = isAnim ? "MOTION" : "DIAGRAM";
+        btn.classList.toggle("active", isAnim);
+
+        if (captionLabel) {
+          if (!captionLabel.dataset.origLabel) {
+            captionLabel.dataset.origLabel = captionLabel.textContent;
+          }
+          captionLabel.textContent = isAnim ? "STATIC BLUEPRINT" : captionLabel.dataset.origLabel;
+        }
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      let audioCtx = null;
+      let gainNode = null;
+      let osc = null;
+      let activeAudioBtn = null;
+
+      function stopAudio() {
+        if (osc) {
+          try { osc.stop(); osc.disconnect(); } catch (_) {}
+          osc = null;
+        }
+        if (activeAudioBtn) {
+          activeAudioBtn.dataset.audio = "off";
+          activeAudioBtn.textContent = "AUDIO: OFF";
+          activeAudioBtn.classList.remove("active");
+          activeAudioBtn = null;
+        }
+      }
+
+      function startAudio(btn, volValue) {
+        stopAudio();
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        osc = audioCtx.createOscillator();
+        gainNode = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 110;
+        gainNode.gain.value = Number(volValue) * 0.15;
+
+        osc.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        osc.start();
+
+        btn.dataset.audio = "on";
+        btn.textContent = "AUDIO: ON";
+        btn.classList.add("active");
+        activeAudioBtn = btn;
+      }
+
+      document.addEventListener("click", (e) => {
+        const fig = e.target.closest("figure");
+        if (!fig) return;
+        const img = fig.querySelector("img");
+        const readout = fig.querySelector(".zoom-readout");
+        let zoom = Number(fig.dataset.zoom || "1");
+
+        if (e.target.closest(".btn-zoom-in")) {
+          zoom = Math.min(3, +(zoom + 0.25).toFixed(2));
+          fig.dataset.zoom = zoom;
+          if (img) img.style.transform = `scale(${zoom})`;
+          if (readout) readout.textContent = `${Math.round(zoom * 100)}%`;
+        } else if (e.target.closest(".btn-zoom-out")) {
+          zoom = Math.max(0.5, +(zoom - 0.25).toFixed(2));
+          fig.dataset.zoom = zoom;
+          if (img) img.style.transform = `scale(${zoom})`;
+          if (readout) readout.textContent = `${Math.round(zoom * 100)}%`;
+        } else if (e.target.closest(".btn-zoom-reset")) {
+          zoom = 1;
+          fig.dataset.zoom = zoom;
+          if (img) img.style.transform = "scale(1)";
+          if (readout) readout.textContent = "100%";
+        } else if (e.target.closest(".btn-audio-toggle")) {
+          const btn = e.target.closest(".btn-audio-toggle");
+          const slider = fig.querySelector(".vol-slider-inline");
+          if (btn.dataset.audio === "on") {
+            stopAudio();
+          } else {
+            startAudio(btn, slider ? slider.value : 0.25);
+          }
+        }
+      });
+
+      document.addEventListener("input", (e) => {
+        if (e.target.classList.contains("vol-slider-inline") && gainNode) {
+          gainNode.gain.value = Number(e.target.value) * 0.15;
+        }
+      });
+
+      // Reset zoom, volume, and stop audio whenever switching projects in the dock
+hardStopAudio();
+          if (volSlider) volSlider.value = "0.25";
+          setTimeout(syncMeta, 0);
+        });
+      });
+        });
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      window.__jakoAudio = window.__jakoAudio || { ctx: null, gain: null, oscs: [] };
+      const A = window.__jakoAudio;
+
+      const audioBtn = document.querySelector(".bar-audio-toggle");
+      const volSlider = document.getElementById("bar-vol");
+      const diagramBtn = document.querySelector(".bar-diagram-btn");
+      const titleEl = document.getElementById("meta-top-title");
+      const specsEl = document.getElementById("meta-bottom-specs");
+
+      const META = {
+        0: {
+          anim: {
+            title: "HELIO-BIOKINETIC MOTION LOOP",
+            specs: "CYCLE 10s · NODES 240 · SMIL NATIVE"
+          },
+          diagram: {
+            title: "HELIO-BIOKINETIC CONVERGENCE",
+            specs: "GRID 20×12 · NODES 240 · PHASES 8"
+          }
+        },
+        1: {
+          anim: {
+            title: "PIPELINE-TO-MOTION LOOP",
+            specs: "8 NODES · 9 STREAMS · 344 ms"
+          },
+          diagram: {
+            title: "PIPELINE-TO-MOTION BLUEPRINT",
+            specs: "8 NODES · 9 EDGES · 344 ms TOTAL"
+          }
+        },
+        2: {
+          anim: {
+            title: "P.U.L.S. EXPERIMENTAL DIAL",
+            specs: "4 STATES · 36 TICKS · SMIL NATIVE"
+          },
+          diagram: {
+            title: "P.U.L.S. DIAL BLUEPRINT",
+            specs: "4 RINGS · 360° RADIAL · STATIC"
+          }
+        }
+      };
+
+      // Distinct synth signature per project
+      const AUDIO_PROFILES = {
+        0: [{ type: "sine", freq: 110, vol: 1.0 }],
+        1: [
+          { type: "triangle", freq: 165, vol: 0.7 },
+          { type: "sine", freq: 220, vol: 0.35 }
+        ],
+        2: [
+          { type: "sine", freq: 130.81, vol: 0.5 },
+          { type: "triangle", freq: 196.00, vol: 0.35 },
+          { type: "sine", freq: 261.63, vol: 0.25 }
+        ]
+      };
+
+      function getActiveIndex() {
+        const projects = Array.from(document.querySelectorAll(".project"));
+        return Math.max(0, projects.findIndex((p) => p.classList.contains("active-project")));
+      }
+
+      function isDiagramMode() {
+        const projects = Array.from(document.querySelectorAll(".project"));
+        const active = projects[getActiveIndex()];
+        const img = active ? active.querySelector("figure img") : null;
+        return Boolean(img && (img.getAttribute("src") || "").includes("diagram.svg"));
+      }
+
+      function syncMeta() {
+        const idx = getActiveIndex();
+        const isDiagram = isDiagramMode();
+        const data = (META[idx] || META[0])[isDiagram ? "diagram" : "anim"];
+
+        if (titleEl) titleEl.textContent = data.title;
+        if (specsEl) specsEl.textContent = data.specs;
+
+        if (diagramBtn) {
+          diagramBtn.dataset.mode = isDiagram ? "diagram" : "anim";
+          diagramBtn.textContent = isDiagram ? "MOTION" : "DIAGRAM";
+          diagramBtn.classList.toggle("active", isDiagram);
+        }
+
+        // Disable audio completely while viewing static DIAGRAM
+        if (isDiagram) {
+          hardStopAudio();
+          if (audioBtn) {
+            audioBtn.disabled = true;
+            audioBtn.style.opacity = "0.4";
+          }
+          if (volSlider) {
+            volSlider.disabled = true;
+            volSlider.style.opacity = "0.4";
+          }
+        } else {
+          if (audioBtn) {
+            audioBtn.disabled = false;
+            audioBtn.style.opacity = "1";
+          }
+          if (volSlider) {
+            volSlider.disabled = false;
+            volSlider.style.opacity = "1";
+          }
+        }
+      }
+
+      function hardStopAudio() {
+        while (A.oscs.length) {
+          const o = A.oscs.pop();
+          try { o.stop(); o.disconnect(); } catch (_) {}
+        }
+        if (A.gain) {
+          try { A.gain.gain.value = 0; } catch (_) {}
+        }
+        if (A.ctx && A.ctx.state === "running") {
+          try { A.ctx.suspend(); } catch (_) {}
+        }
+        if (audioBtn) {
+          audioBtn.dataset.audio = "off";
+          audioBtn.textContent = "AUDIO: OFF";
+          audioBtn.classList.remove("active");
+        }
+      }
+
+      function startAudio() {
+        if (isDiagramMode()) return; // static diagram stays silent
+        hardStopAudio();
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!A.ctx) A.ctx = new AudioCtor();
+        if (A.ctx.state === "suspended") A.ctx.resume();
+
+        const vol = Number(volSlider ? volSlider.value : 0.25);
+        if (vol <= 0) {
+          hardStopAudio();
+          return;
+        }
+
+        A.gain = A.ctx.createGain();
+        A.gain.gain.value = vol * 0.15;
+        A.gain.connect(A.ctx.destination);
+
+        const profile = AUDIO_PROFILES[getActiveIndex()] || AUDIO_PROFILES[0];
+        profile.forEach((voice) => {
+          const g = A.ctx.createGain();
+          g.gain.value = voice.vol;
+          g.connect(A.gain);
+
+          const osc = A.ctx.createOscillator();
+          osc.type = voice.type;
+          osc.frequency.value = voice.freq;
+          osc.connect(g);
+          osc.start();
+          A.oscs.push(osc);
+        });
+
+        if (audioBtn) {
+          audioBtn.dataset.audio = "on";
+          audioBtn.textContent = "AUDIO: ON";
+          audioBtn.classList.add("active");
+        }
+      }
+
+      if (audioBtn) {
+        audioBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          if (isDiagramMode()) return;
+          if (audioBtn.dataset.audio === "on") hardStopAudio();
+          else startAudio();
+        });
+      }
+
+      if (volSlider) {
+        volSlider.addEventListener("input", () => {
+          if (isDiagramMode()) return;
+          const val = Number(volSlider.value);
+          if (val <= 0) {
+            hardStopAudio();
+          } else if (audioBtn && audioBtn.dataset.audio !== "on") {
+            startAudio();
+          } else if (A.gain) {
+            A.gain.gain.value = val * 0.15;
+          }
+        });
+      }
+
+      if (diagramBtn) {
+        diagramBtn.addEventListener("click", () => {
+          const projects = Array.from(document.querySelectorAll(".project"));
+          const active = projects[getActiveIndex()];
+          const img = active ? active.querySelector("figure img") : null;
+          if (!img) return;
+          const src = img.getAttribute("src") || "";
+          const isAnim = src.includes("animation.svg");
+          img.setAttribute(
+            "src",
+            isAnim
+              ? src.replace("animation.svg", "diagram.svg")
+              : src.replace("diagram.svg", "animation.svg")
+          );
+          syncMeta();
+        });
+      }
+
+      document.querySelectorAll(".dock-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          hardStopAudio();
+          if (volSlider) volSlider.value = "0.25";
+          setTimeout(syncMeta, 0);
+        });
+      });
+
+      syncMeta();
+    })();
+  </script>
+  <script>
+    (() => {
+      const META = {
+        0: {
+          dir: "projects/helio-convergence",
+          anim: { title: "HELIO-BIOKINETIC MOTION LOOP", specs: "CYCLE 10S · NODES 240 · SMIL NATIVE" },
+          diagram: { title: "HELIO-BIOKINETIC CONVERGENCE", specs: "GRID 20×12 · NODES 240 · PHASES 8" }
+        },
+        1: {
+          dir: "projects/pipeline-to-motion",
+          anim: { title: "PIPELINE-TO-MOTION LOOP", specs: "8 NODES · 9 STREAMS · 344 ms" },
+          diagram: { title: "PIPELINE-TO-MOTION BLUEPRINT", specs: "8 NODES · 9 EDGES · 344 ms TOTAL" }
+        },
+        2: {
+          dir: "projects/puls-sequencer",
+          anim: { title: "P.U.L.S. EXPERIMENTAL DIAL", specs: "4 STATES · 36 TICKS · SMIL NATIVE" },
+          diagram: { title: "P.U.L.S. DIAL BLUEPRINT", specs: "4 RINGS · 360° RADIAL · STATIC" }
+        }
+      };
+
+      const dock = document.querySelector(".project-dock");
+      const btns = Array.from(document.querySelectorAll(".dock-btn"));
+      const projects = Array.from(document.querySelectorAll(".project"));
+      const modeBtn = document.querySelector(".bar-diagram-btn");
+      const audioBtn = document.querySelector(".bar-audio-toggle");
+      const volSlider = document.getElementById("bar-vol");
+      const titleEl = document.getElementById("meta-top-title");
+      const specsEl = document.getElementById("meta-bottom-specs");
+
+      let currentIdx = 0;
+      let isDiagram = false;
+
+      const hardStopAudio = () => {
+        if (window.__jakoAudio) {
+          while (window.__jakoAudio.oscs && window.__jakoAudio.oscs.length) {
+            const o = window.__jakoAudio.oscs.pop();
+            try { o.stop(); o.disconnect(); } catch (_) {}
+          }
+          if (window.__jakoAudio.gain) {
+            try { window.__jakoAudio.gain.gain.value = 0; } catch (_) {}
+          }
+          if (window.__jakoAudio.ctx && window.__jakoAudio.ctx.state === "running") {
+            try { window.__jakoAudio.ctx.suspend(); } catch (_) {}
+          }
+        }
+        if (audioBtn) {
+          audioBtn.dataset.audio = "off";
+          audioBtn.textContent = "AUDIO: OFF";
+          audioBtn.classList.remove("active");
+        }
+        if (volSlider) volSlider.value = "0.25";
+      };
+
+      const render = () => {
+        const info = META[currentIdx];
+        if (!info) return;
+
+        // 1. Update dock buttons & project visibility + SVG source
+        btns.forEach((b, i) => b.classList.toggle("active", i === currentIdx));
+        projects.forEach((p, i) => {
+          const active = i === currentIdx;
+          p.classList.toggle("active-project", active);
+          p.style.display = active ? "block" : "none";
+          if (active) {
+            const img = p.querySelector("img");
+            if (img) img.src = `${info.dir}/${isDiagram ? "diagram.svg" : "animation.svg"}`;
+          }
+        });
+
+        // 2. Sync DIAGRAM / MOTION button
+        if (modeBtn) {
+          modeBtn.dataset.mode = isDiagram ? "diagram" : "anim";
+          modeBtn.textContent = isDiagram ? "MOTION" : "DIAGRAM";
+          modeBtn.classList.toggle("active", isDiagram);
+        }
+
+        // 3. Hard-stop and lock audio when in DIAGRAM mode
+        if (audioBtn) {
+          audioBtn.disabled = isDiagram;
+          audioBtn.style.opacity = isDiagram ? "0.4" : "1";
+          audioBtn.style.pointerEvents = isDiagram ? "none" : "auto";
+        }
+        if (volSlider) {
+          volSlider.disabled = isDiagram;
+        }
+        if (isDiagram) hardStopAudio();
+
+        // 4. Sync exact title & specs plaque elements
+        const state = isDiagram ? info.diagram : info.anim;
+        if (titleEl) titleEl.textContent = state.title;
+        if (specsEl) specsEl.textContent = state.specs;
+      };
+
+      if (dock) {
+        dock.addEventListener("click", (e) => {
+          const btn = e.target.closest(".dock-btn");
+          if (!btn) return;
+          e.stopImmediatePropagation();
+          const idx = Number(btn.dataset.projectTarget ?? btns.indexOf(btn));
+          if (!Number.isNaN(idx)) {
+            hardStopAudio();
+            currentIdx = idx;
+            isDiagram = false;
+            render();
+          }
+        }, true);
+      }
+
+      if (modeBtn) {
+        modeBtn.addEventListener("click", (e) => {
+          e.stopImmediatePropagation();
+          isDiagram = !isDiagram;
+          render();
+        }, true);
+      }
+
+      if (audioBtn) {
+        audioBtn.addEventListener("click", (e) => {
+          if (isDiagram) {
+            e.stopImmediatePropagation();
+            hardStopAudio();
+          }
+        }, true);
+      }
+
+      render();
+    })();
+  </script>
+  <script id="jako-concept-sync">
+    (() => {
+      const CONCEPTS = {
+        0: "Connects solar position, heart rate, and kinetic load.",
+        1: "Transforms a graph into a live data flow along cubic B-splines.",
+        2: "Experimental wave-drop radial mapping."
+      };
+
+      const el = document.getElementById("meta-concept");
+      const dock = document.querySelector(".project-dock");
+      if (!el || !dock) return;
+
+      const update = (idx) => {
+        if (CONCEPTS[idx]) el.textContent = CONCEPTS[idx];
+      };
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".dock-btn");
+        if (!btn) return;
+        const btns = Array.from(dock.querySelectorAll(".dock-btn"));
+        const idx = Number(btn.dataset.projectTarget ?? btns.indexOf(btn));
+        update(idx);
+      }, true);
+
+      const activeBtn = dock.querySelector(".dock-btn.active");
+      if (activeBtn) {
+        const btns = Array.from(dock.querySelectorAll(".dock-btn"));
+        update(Number(activeBtn.dataset.projectTarget ?? btns.indexOf(activeBtn)));
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

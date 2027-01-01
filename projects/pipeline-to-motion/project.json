@@ -1,0 +1,40 @@
+{
+  "project": "pipeline-to-motion",
+  "title": "JAKO — Pipeline-to-Motion Workflow Visualizer",
+  "canvas": {
+    "width": 960,
+    "height": 540,
+    "padding": 60
+  },
+  "theme": {
+    "background": "#05070A",
+    "surface": "#0B0F17",
+    "grid_line": "#1E293B",
+    "node_fill": "#0F172A",
+    "accent_cyan": "#00D2FE",
+    "accent_blue": "#3B82F6",
+    "text_primary": "#F8FAFC",
+    "text_muted": "#64748B"
+  },
+  "nodes": [
+    { "id": "src_json",  "label": "project.json",  "stage": "INGEST",    "col": 0, "row": 0, "latency_ms": 12 },
+    { "id": "src_tel",   "label": "telemetry.csv", "stage": "INGEST",    "col": 0, "row": 2, "latency_ms": 18 },
+    { "id": "parse",     "label": "SCHEMA PARSER", "stage": "TRANSFORM", "col": 1, "row": 1, "latency_ms": 42 },
+    { "id": "validate",  "label": "FIELD GUARD",   "stage": "VALIDATE",  "col": 2, "row": 0, "latency_ms": 28 },
+    { "id": "compute",   "label": "VECTOR ENGINE", "stage": "VALIDATE",  "col": 2, "row": 2, "latency_ms": 64 },
+    { "id": "svg_out",   "label": "diagram.svg",   "stage": "RENDER",    "col": 3, "row": 0, "latency_ms": 35 },
+    { "id": "anim_out",  "label": "animation.svg", "stage": "RENDER",    "col": 3, "row": 2, "latency_ms": 50 },
+    { "id": "deploy",    "label": "GITHUB PAGES",  "stage": "PUBLISH",   "col": 4, "row": 1, "latency_ms": 95 }
+  ],
+  "edges": [
+    { "from": "src_json", "to": "parse",    "label": "config",   "dur": 2.4 },
+    { "from": "src_tel",  "to": "parse",    "label": "stream",   "dur": 2.8 },
+    { "from": "parse",    "to": "validate", "label": "tokens",   "dur": 2.2 },
+    { "from": "parse",    "to": "compute",  "label": "coords",   "dur": 2.6 },
+    { "from": "validate", "to": "svg_out",  "label": "static",   "dur": 2.3 },
+    { "from": "compute",  "to": "svg_out",  "label": "paths",    "dur": 2.7 },
+    { "from": "compute",  "to": "anim_out", "label": "keyframes","dur": 2.1 },
+    { "from": "svg_out",  "to": "deploy",   "label": "bundle",   "dur": 2.5 },
+    { "from": "anim_out", "to": "deploy",   "label": "smil",     "dur": 2.5 }
+  ]
+}

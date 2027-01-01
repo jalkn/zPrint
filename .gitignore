@@ -1,3 +1,7 @@
 /history/
 .DS_Store
 *.bak
+node_modules/
+.astro/
+dist/
+_legacy_backup/

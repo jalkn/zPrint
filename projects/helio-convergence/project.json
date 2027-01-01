@@ -1,0 +1,33 @@
+{
+  "project": "helio-convergence",
+  "title": "JAKO — Helio-Biokinetic Convergence System",
+  "canvas": {
+    "width": 960,
+    "height": 600,
+    "padding": 60
+  },
+  "theme": {
+    "background": "#05070A",
+    "surface": "#0B0F17",
+    "grid_line": "#1E293B",
+    "grid_node": "#334155",
+    "accent_cyan": "#00D2FE",
+    "accent_blue": "#3B82F6",
+    "text_primary": "#F8FAFC",
+    "text_muted": "#64748B"
+  },
+  "grid": {
+    "cols": 20,
+    "rows": 12
+  },
+  "telemetry": [
+    { "t": 0, "phase": "DAWN",      "solar_azimuth": 88.0,  "solar_elevation": 8.0,  "bpm": 58,  "kinetic_load": 0.18 },
+    { "t": 1, "phase": "WARMUP",    "solar_azimuth": 102.5, "solar_elevation": 22.0, "bpm": 82,  "kinetic_load": 0.36 },
+    { "t": 2, "phase": "ASCENT",    "solar_azimuth": 124.0, "solar_elevation": 44.5, "bpm": 118, "kinetic_load": 0.65 },
+    { "t": 3, "phase": "PEAK",      "solar_azimuth": 152.0, "solar_elevation": 68.0, "bpm": 158, "kinetic_load": 0.94 },
+    { "t": 4, "phase": "ZENITH",    "solar_azimuth": 180.0, "solar_elevation": 78.5, "bpm": 164, "kinetic_load": 0.98 },
+    { "t": 5, "phase": "ENDURANCE", "solar_azimuth": 214.0, "solar_elevation": 58.0, "bpm": 134, "kinetic_load": 0.76 },
+    { "t": 6, "phase": "DRIFT",     "solar_azimuth": 244.0, "solar_elevation": 32.0, "bpm": 96,  "kinetic_load": 0.44 },
+    { "t": 7, "phase": "DUSK",      "solar_azimuth": 270.0, "solar_elevation": 10.0, "bpm": 62,  "kinetic_load": 0.20 }
+  ]
+}
