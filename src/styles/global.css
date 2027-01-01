@@ -280,3 +280,61 @@ body {
 .stage-asset.is-vertical {
   transform: rotate(90deg) scale(0.72);
 }
+
+/* Spread footer modes: DESIGN | VISUALIZE | PRODUCE */
+.site-footer.footer-modes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.footer-mode-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.footer-mode-btn:hover {
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+.footer-mode-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* Visualize mode: card resting on a minimal table surface */
+.stage.is-visualize {
+  background:
+    radial-gradient(ellipse at 50% 62%, rgba(0, 210, 254, 0.1) 0%, transparent 58%),
+    linear-gradient(180deg, var(--bg) 0%, var(--surface) 58%, #0e141b 100%);
+}
+
+:root[data-theme='light'] .stage.is-visualize {
+  background:
+    radial-gradient(ellipse at 50% 62%, rgba(0, 136, 179, 0.12) 0%, transparent 58%),
+    linear-gradient(180deg, #f4f6f8 0%, #e5e9ef 60%, #d2d9e2 100%);
+}
+
+.stage.is-visualize .stage-asset {
+  max-width: 72%;
+  max-height: 72%;
+  transform: perspective(1100px) rotateX(24deg) rotateZ(-4deg);
+  filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.55));
+}
+
+.stage.is-visualize .stage-asset.is-vertical {
+  transform: perspective(1100px) rotateX(24deg) rotateZ(86deg) scale(0.72);
+}

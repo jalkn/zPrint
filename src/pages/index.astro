@@ -17,9 +17,11 @@ const initial = PROJECTS[0];
       </div>
 
       <div class="control-group">
-        <button type="button" id="orient-toggle" class="icon-btn" aria-label="Switch orientation to vertical" title="Orientation: Horizontal (click for Vertical)">
+        <button type="button" id="orient-toggle" class="icon-btn" aria-label="Rotate 90 degrees" title="Rotate: 0° (Horizontal)">
           <svg id="orient-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="7" width="18" height="10" rx="2" />
+            <path d="M21 12a9 9 0 1 1-3.2-6.9" />
+            <polyline points="21 3 21 8 16 8" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
           </svg>
         </button>
 
@@ -39,7 +41,7 @@ const initial = PROJECTS[0];
       </div>
     </div>
 
-    <main class="stage">
+    <main id="stage" class="stage">
       <img
         id="stage-img"
         class="stage-asset"
@@ -48,33 +50,42 @@ const initial = PROJECTS[0];
       />
     </main>
 
-    <section class="deck" aria-label="Concept and project selector">
+    <section class="deck" aria-label="Status and project selector">
       <div id="meta-concept">{initial.concept}</div>
       <Dock projects={PROJECTS} />
     </section>
 
-    <footer class="site-footer">DESIGN · VISUALIZE · PRODUCE</footer>
+    <footer class="site-footer footer-modes" aria-label="Workflow steps">
+      <button type="button" class="footer-mode-btn active" data-flow="design">DESIGN</button>
+      <button type="button" class="footer-mode-btn" data-flow="visualize">VISUALIZE</button>
+      <button type="button" class="footer-mode-btn" data-flow="produce">PRODUCE</button>
+    </footer>
   </div>
 
   <script define:vars={{ PROJECTS }}>
     let currentIndex = 0;
     let currentMode = 'animation';
     let currentOrient = 'horizontal';
+    let currentFlow = 'design';
 
+    const stageEl = document.getElementById('stage');
     const stageImg = document.getElementById('stage-img');
     const titleEl = document.getElementById('meta-top-title');
     const specsEl = document.getElementById('meta-bottom-specs');
     const conceptEl = document.getElementById('meta-concept');
     const orientBtn = document.getElementById('orient-toggle');
-    const orientIcon = document.getElementById('orient-icon');
     const modeToggleBtn = document.getElementById('mode-toggle');
     const modeIcon = document.getElementById('mode-icon');
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
     const dockBtns = Array.from(document.querySelectorAll('.dock-btn'));
+    const flowBtns = Array.from(document.querySelectorAll('.footer-mode-btn'));
 
-    const ICON_HORIZONTAL = `<rect x="3" y="7" width="18" height="10" rx="2" />`;
-    const ICON_VERTICAL = `<rect x="7" y="3" width="10" height="18" rx="2" />`;
+    const FLOW_MESSAGES = {
+      design: 'Design your business card.',
+      visualize: 'Previewing your business card on a table.',
+      produce: 'Ready to produce · 9 × 5 cm · 300 DPI · CMYK.',
+    };
 
     const SWITCH_MOTION = `
       <rect x="2" y="7" width="20" height="10" rx="5" />
@@ -111,46 +122,35 @@ const initial = PROJECTS[0];
       stageImg.src = currentMode === 'animation' ? p.animation : p.diagram;
       stageImg.alt = p.title;
       stageImg.classList.toggle('is-vertical', currentOrient === 'vertical');
+      stageEl.classList.toggle('is-visualize', currentFlow === 'visualize');
       titleEl.textContent = p.title;
       specsEl.textContent =
-        currentIndex === 0 && currentOrient === 'vertical'
+        currentOrient === 'vertical'
           ? p.specs.replace('9 × 5 CM', '5 × 9 CM')
           : p.specs;
-      conceptEl.textContent = p.concept;
+      conceptEl.textContent = FLOW_MESSAGES[currentFlow];
 
       if (currentOrient === 'horizontal') {
-        orientIcon.innerHTML = ICON_HORIZONTAL;
         orientBtn.classList.remove('active');
-        orientBtn.title = 'Orientation: Horizontal (click for Vertical)';
-        orientBtn.setAttribute('aria-label', 'Switch orientation to vertical');
+        orientBtn.title = 'Rotate: 0° (Horizontal)';
       } else {
-        orientIcon.innerHTML = ICON_VERTICAL;
         orientBtn.classList.add('active');
-        orientBtn.title = 'Orientation: Vertical (click for Horizontal)';
-        orientBtn.setAttribute('aria-label', 'Switch orientation to horizontal');
+        orientBtn.title = 'Rotate: 90° (Vertical)';
       }
 
       if (currentMode === 'animation') {
         modeIcon.innerHTML = SWITCH_MOTION;
         modeToggleBtn.classList.remove('active');
         modeToggleBtn.title = 'Mode: Motion (click for Diagram)';
-        modeToggleBtn.setAttribute('aria-label', 'Switch to diagram');
       } else {
         modeIcon.innerHTML = SWITCH_DIAGRAM;
         modeToggleBtn.classList.add('active');
         modeToggleBtn.title = 'Mode: Diagram (click for Motion)';
-        modeToggleBtn.setAttribute('aria-label', 'Switch to motion');
       }
 
       dockBtns.forEach((btn, i) => btn.classList.toggle('active', i === currentIndex));
+      flowBtns.forEach((btn) => btn.classList.toggle('active', btn.dataset.flow === currentFlow));
     }
-
-    dockBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentIndex = Number(btn.dataset.projectTarget);
-        render();
-      });
-    });
 
     orientBtn.addEventListener('click', () => {
       currentOrient = currentOrient === 'horizontal' ? 'vertical' : 'horizontal';
@@ -165,6 +165,13 @@ const initial = PROJECTS[0];
     themeToggleBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') || 'dark';
       applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    flowBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFlow = btn.dataset.flow;
+        render();
+      });
     });
 
     applyTheme(localStorage.getItem('jako-theme') || 'dark');
