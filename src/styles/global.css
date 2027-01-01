@@ -459,7 +459,8 @@ header img[src*="zprint_logo"],
 header svg.logo,
 .brand img,
 .brand svg {
-  height: 20px !important;
+  height: 12px !important;
   width: auto !important;
 }
+
 
