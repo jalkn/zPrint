@@ -611,3 +611,10 @@ header svg.logo,
   margin-left: auto !important;
   text-align: right !important;
 }
+
+/* Next-product button positioned on the extreme left of the title/specs */
+.meta-left #next-project {
+  order: -1 !important;
+  margin-left: 0 !important;
+  margin-right: 4px !important;
+}

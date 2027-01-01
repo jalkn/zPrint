@@ -12,6 +12,12 @@ const initial = PROJECTS[0];
 
     <div class="subbar" aria-label="Project header and controls">
       <div class="meta-left">
+        <button type="button" id="next-project" class="icon-btn" aria-label="Next product" title="Switch to next product">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
         <span id="meta-top-title">{initial.title}</span>
         <span id="meta-bottom-specs">{initial.specs}</span>
       </div>
@@ -41,12 +47,6 @@ const initial = PROJECTS[0];
         <div class="deck-controls">
           <Dock projects={PROJECTS} />
         </div>
-    <button type="button" id="next-project" class="icon-btn" aria-label="Next product" title="Switch to next product">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </button>
       </div>
     </div>
 
@@ -283,6 +283,7 @@ const initial = PROJECTS[0];
 
   </script>
 </Layout>
+
 
 
 
