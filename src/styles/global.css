@@ -419,7 +419,6 @@ body {
   display: none;
 }
 
-.app-shell[data-flow='visualize'] #card-color-toggle,
 .app-shell[data-flow='visualize'] #orient-toggle,
 .app-shell[data-flow='visualize'] #mode-toggle {
   display: none;
@@ -453,14 +452,12 @@ body {
   display: none;
 }
 
-.app-shell[data-flow='visualize'] #card-color-toggle,
 .app-shell[data-flow='visualize'] #orient-toggle,
 .app-shell[data-flow='visualize'] #mode-toggle,
 .app-shell[data-flow='visualize'] .deck-controls {
   display: none;
 }
 
-.app-shell[data-flow='produce'] #card-color-toggle,
 .app-shell[data-flow='produce'] #orient-toggle,
 .app-shell[data-flow='produce'] #mode-toggle,
 .app-shell[data-flow='produce'] #theme-toggle {
