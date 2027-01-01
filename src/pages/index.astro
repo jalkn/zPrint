@@ -58,15 +58,15 @@ const initial = PROJECTS[0];
         alt={initial.title}
       />
     </main>
-    <section class="ai-dock" aria-label="ZPRINT AI Assistant">
+    <section class="ai-dock" aria-label="Zeta AI Assistant">
       <div id="ai-thread" class="ai-thread" hidden></div>
       <form id="ai-form" class="ai-bar" autocomplete="off">
-        <span class="ai-badge" aria-hidden="true">AI</span>
+        <span class="ai-badge" aria-hidden="true">ZETA</span>
         <input
           id="ai-input"
           type="text"
-          placeholder="Ask ZPRINT... (e.g. flyers, rotate, visualize, light mode)"
-          aria-label="Prompt ZPRINT AI"
+          placeholder="Ask Zeta... (e.g. posters, flyers, rotate, visualize, light mode)"
+          aria-label="Prompt Zeta"
         />
         <button type="submit" id="ai-send" class="ai-send" aria-label="Send prompt">↑</button>
       </form>
@@ -220,6 +220,11 @@ const initial = PROJECTS[0];
 
       appendAiMessage('user', raw);
 
+            if (q.includes('poster')) {
+        const idx = PROJECTS.findIndex((p) => p.slug === 'posters');
+        if (idx >= 0) { currentIndex = idx; render(); }
+        return appendAiMessage('assistant', 'Switched to POSTERS (47 × 32 cm).');
+      }
       if (q.includes('flyer')) {
         const idx = PROJECTS.findIndex((p) => p.slug === 'flyers');
         if (idx >= 0) { currentIndex = idx; render(); }
@@ -268,7 +273,7 @@ const initial = PROJECTS[0];
 
       return appendAiMessage(
         'assistant',
-        'Try: "flyers", "business cards", "rotate", "design", "visualize", "produce", "light mode", or "dark mode".'
+        'Try: "posters", "flyers", "business cards", "rotate", "design", "visualize", "produce", "light mode", or "dark mode".'
       );
     }
 
@@ -283,6 +288,7 @@ const initial = PROJECTS[0];
 
   </script>
 </Layout>
+
 
 
 

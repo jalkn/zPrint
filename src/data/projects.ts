@@ -33,5 +33,16 @@ export const PROJECTS: JakoProject[] = [
     animation: '/zPrint/projects/flyers/animation.svg',
     icon: 'flyers',
   },
-];
+  {
+    slug: 'posters',
+    label: 'POSTERS',
+    title: 'POSTERS',
+    specs: '47 × 32 CM',
+    size: '47 × 32 CM',
+    sizeVertical: '32 × 47 CM',
+    diagram: '/zPrint/projects/posters/diagram.svg',
+    animation: '/zPrint/projects/posters/animation.svg',
+    icon: 'posters',
+  },];
+
 

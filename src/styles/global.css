@@ -618,3 +618,15 @@ header svg.logo,
   margin-left: 0 !important;
   margin-right: 4px !important;
 }
+
+/* Pin next-product arrow to the extreme right of the title row */
+.meta-left #next-project {
+  order: 99 !important;
+  margin-left: 8px !important;
+  margin-right: 0 !important;
+}
+
+/* Hide empty Zeta thread box before first message */
+.ai-thread:empty {
+  display: none !important;
+}
