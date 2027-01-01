@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://live.jako.world',
-  output: 'static',
+  site: 'https://jalkn.github.io',
+  base: '/zPrint',
 });

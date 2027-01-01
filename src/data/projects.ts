@@ -18,8 +18,8 @@ export const PROJECTS: JakoProject[] = [
     specs: '9 × 5 CM',
     size: '9 × 5 CM',
     sizeVertical: '5 × 9 CM',
-    diagram: '/projects/business-cards/diagram.svg',
-    animation: '/projects/business-cards/animation.svg',
+    diagram: '/zPrint/projects/business-cards/diagram.svg',
+    animation: '/zPrint/projects/business-cards/animation.svg',
     icon: 'cards',
   },
   {
@@ -29,8 +29,9 @@ export const PROJECTS: JakoProject[] = [
     specs: '14 × 21 CM',
     size: '14 × 21 CM',
     sizeVertical: '21 × 14 CM',
-    diagram: '/projects/flyers/diagram.svg',
-    animation: '/projects/flyers/animation.svg',
+    diagram: '/zPrint/projects/flyers/diagram.svg',
+    animation: '/zPrint/projects/flyers/animation.svg',
     icon: 'flyers',
   },
 ];
+
