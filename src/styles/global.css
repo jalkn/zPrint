@@ -392,10 +392,12 @@ body {
 }
 
 /* White card toggle (works inside both Dark and Light mode) */
-.stage-asset.is-card-white {
-  filter: brightness(0) invert(1);
-}
 
-.stage.is-visualize .stage-asset.is-card-white {
-  filter: brightness(0) invert(1) drop-shadow(0 28px 34px rgba(0, 0, 0, 0.55));
+
+.stage.is-visualize 
+
+.deck-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }

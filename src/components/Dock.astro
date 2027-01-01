@@ -16,12 +16,21 @@ const { projects } = Astro.props;
       aria-label={p.label}
       title={p.label}
     >
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2.5" y="5.5" width="19" height="13" rx="2" />
-        <line x1="6.5" y1="9.5" x2="12.5" y2="9.5" />
-        <line x1="6.5" y1="13" x2="10.5" y2="13" />
-        <circle cx="17" cy="12" r="1.5" fill="currentColor" stroke="none" />
-      </svg>
+      {p.icon === 'cards' ? (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="5.5" width="19" height="13" rx="2" />
+          <line x1="6.5" y1="9.5" x2="12.5" y2="9.5" />
+          <line x1="6.5" y1="13" x2="10.5" y2="13" />
+          <circle cx="17" cy="12" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="2.5" width="14" height="19" rx="2" />
+          <line x1="8.5" y1="7" x2="15.5" y2="7" />
+          <line x1="8.5" y1="11" x2="15.5" y2="11" />
+          <line x1="8.5" y1="15" x2="12.5" y2="15" />
+        </svg>
+      )}
     </button>
   ))}
 </nav>
