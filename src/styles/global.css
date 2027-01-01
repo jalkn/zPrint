@@ -437,3 +437,28 @@ body {
   align-items: center;
   gap: 8px;
 }
+
+/* Always-visible next-product arrow next to title */
+.meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.meta-left #next-project {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Larger ZPRINT SVG logo in header */
+header img[src*="zprint_logo"],
+header svg.logo,
+.brand img,
+.brand svg {
+  height: 26px !important;
+  width: auto !important;
+}
