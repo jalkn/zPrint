@@ -1,5 +1,5 @@
 <!-- Master vector geometry for the ZPRINT logo (viewBox defines coordinate space) -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1397.8 457" role="img" aria-label="ZPRINT logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="168 158 1062 141" role="img" aria-label="ZPRINT logo">
   <!-- Main logo group targeted by CSS animations -->
   <g id="zprint_1_">
     <!-- Letter Z: main diagonal stroke and bottom foot -->
@@ -25,3 +25,4 @@
     <polygon id="t-stem"   points="1153.7,202.7 1121.4,202.7 1067.2,296.5 1099.5,296.4"/>
   </g>
 </svg>
+
